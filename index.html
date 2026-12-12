@@ -995,9 +995,20 @@
     /* Loja de Fechaduras e Página Individual do Produto */
     .store-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 275px), 340px));
-      justify-content: center;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1.5rem;
+    }
+
+    @media (max-width: 960px) {
+      .store-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .store-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .store-card {
@@ -1123,6 +1134,244 @@
 
     .store-more-note strong {
       color: var(--bg-dark);
+    }
+
+    /* Painel de Filtros da Loja */
+    .store-filters-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.8rem;
+      box-shadow: 0 4px 16px rgba(11, 19, 32, 0.04);
+    }
+
+    .filter-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .filter-search-wrap {
+      flex: 1 1 260px;
+      position: relative;
+    }
+
+    .filter-search-wrap input {
+      width: 100%;
+      padding: 0.7rem 1rem 0.7rem 2.4rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 0.94rem;
+      color: var(--bg-dark);
+      background: #f8fafc;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .filter-search-wrap input:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .filter-search-icon {
+      position: absolute;
+      left: 0.8rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.95rem;
+      pointer-events: none;
+      opacity: 0.65;
+    }
+
+    .filter-meta-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-count {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #475569;
+      background: #f1f5f9;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+    }
+
+    .filter-clear-btn {
+      background: transparent;
+      border: 1px solid #cbd5e1;
+      color: #475569;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: none;
+    }
+
+    .filter-clear-btn.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .filter-clear-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #f0f9ff;
+    }
+
+    .filter-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 0.85rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .filter-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: #475569;
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-tab-btn:hover {
+      border-color: #38bdf8;
+      color: var(--primary);
+      background: #f0f9ff;
+    }
+
+    .filter-tab-btn.active {
+      background: var(--bg-dark);
+      border-color: var(--bg-dark);
+      color: #ffffff;
+    }
+
+    .filter-tab-badge {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .filter-tab-btn.active .filter-tab-badge {
+      background: #38bdf8;
+      color: #0b1320;
+    }
+
+    .filter-tab-badge.visible {
+      display: inline-flex;
+    }
+
+    .filter-tab-panel {
+      display: none;
+    }
+
+    .filter-tab-panel.active {
+      display: block;
+    }
+
+    .filter-group-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #64748b;
+      margin-bottom: 0.55rem;
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-chip {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-chip:hover {
+      border-color: #38bdf8;
+      color: var(--primary);
+      background: #f0f9ff;
+    }
+
+    .filter-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(29, 112, 184, 0.25);
+    }
+
+    .store-empty-state {
+      grid-column: 1 / -1;
+      background: #ffffff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 14px;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: #475569;
+    }
+
+    .store-empty-state h4 {
+      color: var(--bg-dark);
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .store-empty-state p {
+      margin-bottom: 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 768px) {
+      .store-filters-box {
+        padding: 1.1rem;
+      }
+      .filter-selects-row {
+        grid-template-columns: 1fr;
+      }
     }
 
     /* Página Individual da Fechadura */
@@ -1512,8 +1761,8 @@
 
     <nav>
       <button class="nav-btn active" onclick="openPage('home', this)">Home</button>
-      <button class="nav-btn" onclick="openPage('modelos', this)">Modelos</button>
       <button class="nav-btn" onclick="openPage('loja', this)">Loja</button>
+      <button class="nav-btn" onclick="openPage('modelos', this)">Modelos</button>
       <button class="nav-btn" onclick="openPage('empresa', this)">Sobre a Empresa</button>
       <button class="nav-btn" onclick="openPage('contato', this)">Contato</button>
     </nav>
@@ -1956,7 +2205,92 @@
       <div class="container">
         <div class="section-title">
           <h3>Loja — Fechaduras Disponíveis</h3>
-          <p>Clique na fechadura desejada para ver todos os detalhes técnicos e finalizar a compra pelo WhatsApp</p>
+          <p>Filtre por tipo de porta, forma de abertura ou conectividade e clique na fechadura desejada para ver os detalhes</p>
+        </div>
+
+        <div class="store-filters-box" id="storeFiltersBox">
+          <div class="filter-top-bar">
+            <div class="filter-search-wrap">
+              <span class="filter-search-icon">🔍</span>
+              <input type="text" id="storeSearchInput" placeholder="Buscar por modelo, marca ou recurso (ex: MFR 2030, facial, Wi-Fi...)" oninput="setStoreSearch(this.value)" />
+            </div>
+            <div class="filter-meta-actions">
+              <span id="storeFilterCount" class="filter-count">13 fechaduras</span>
+              <button type="button" id="storeClearBtn" class="filter-clear-btn" onclick="clearStoreFilters()">
+                ✕ Limpar filtros
+              </button>
+            </div>
+          </div>
+
+          <div class="filter-tabs" role="tablist">
+            <button type="button" class="filter-tab-btn active" data-tab="instalacao" onclick="selectFilterTab('instalacao', this)">
+              Instalação <span class="filter-tab-badge" id="badge-instalacao">1</span>
+            </button>
+            <button type="button" class="filter-tab-btn" data-tab="abertura" onclick="selectFilterTab('abertura', this)">
+              Formas de Abertura <span class="filter-tab-badge" id="badge-abertura">0</span>
+            </button>
+            <button type="button" class="filter-tab-btn" data-tab="conectividade" onclick="selectFilterTab('conectividade', this)">
+              Conectividade <span class="filter-tab-badge" id="badge-conectividade">1</span>
+            </button>
+            <button type="button" class="filter-tab-btn" data-tab="marca" onclick="selectFilterTab('marca', this)">
+              Marca <span class="filter-tab-badge" id="badge-marca">1</span>
+            </button>
+            <button type="button" class="filter-tab-btn" data-tab="alimentacao" onclick="selectFilterTab('alimentacao', this)">
+              Alimentação <span class="filter-tab-badge" id="badge-alimentacao">1</span>
+            </button>
+          </div>
+
+          <div class="filter-tab-panels">
+            <div class="filter-tab-panel active" id="panel-instalacao">
+              <span class="filter-group-label">Tipo de Instalação na Porta</span>
+              <div class="filter-chips" id="filterInstalacaoChips">
+                <button type="button" class="filter-chip active" data-value="todas" onclick="setSingleFilter('instalacao', 'todas', this, 'filterInstalacaoChips')">Todas</button>
+                <button type="button" class="filter-chip" data-value="sobrepor" onclick="setSingleFilter('instalacao', 'sobrepor', this, 'filterInstalacaoChips')">Sobrepor</button>
+                <button type="button" class="filter-chip" data-value="embutir-com-macaneta" onclick="setSingleFilter('instalacao', 'embutir-com-macaneta', this, 'filterInstalacaoChips')">Embutir (c/ Maçaneta)</button>
+                <button type="button" class="filter-chip" data-value="embutir-sem-macaneta" onclick="setSingleFilter('instalacao', 'embutir-sem-macaneta', this, 'filterInstalacaoChips')">Embutir (s/ Maçaneta / Puxador)</button>
+              </div>
+            </div>
+
+            <div class="filter-tab-panel" id="panel-abertura">
+              <span class="filter-group-label">Formas de Abertura (pode marcar mais de uma)</span>
+              <div class="filter-chips" id="filterAberturaChips">
+                <button type="button" class="filter-chip" data-value="biometria" onclick="toggleAberturaFilter('biometria', this)">Biometria (Digital)</button>
+                <button type="button" class="filter-chip" data-value="facial" onclick="toggleAberturaFilter('facial', this)">Reconhecimento Facial</button>
+                <button type="button" class="filter-chip" data-value="palma" onclick="toggleAberturaFilter('palma', this)">Palma da Mão</button>
+                <button type="button" class="filter-chip" data-value="tag" onclick="toggleAberturaFilter('tag', this)">Tag / Cartão RFID</button>
+                <button type="button" class="filter-chip" data-value="chave" onclick="toggleAberturaFilter('chave', this)">Chave Mecânica</button>
+                <button type="button" class="filter-chip" data-value="app" onclick="toggleAberturaFilter('app', this)">Aplicativo (Celular)</button>
+              </div>
+            </div>
+
+            <div class="filter-tab-panel" id="panel-conectividade">
+              <span class="filter-group-label">Conectividade e Aplicativo</span>
+              <div class="filter-chips" id="filterConectividadeChips">
+                <button type="button" class="filter-chip active" data-value="todas" onclick="setSingleFilter('conectividade', 'todas', this, 'filterConectividadeChips')">Todas</button>
+                <button type="button" class="filter-chip" data-value="wifi-integrado" onclick="setSingleFilter('conectividade', 'wifi-integrado', this, 'filterConectividadeChips')">Wi-Fi Integrado (sem Hub)</button>
+                <button type="button" class="filter-chip" data-value="app-hub" onclick="setSingleFilter('conectividade', 'app-hub', this, 'filterConectividadeChips')">App via Hub (Mibo / Izy)</button>
+                <button type="button" class="filter-chip" data-value="local" onclick="setSingleFilter('conectividade', 'local', this, 'filterConectividadeChips')">Uso Local (sem App)</button>
+              </div>
+            </div>
+
+            <div class="filter-tab-panel" id="panel-marca">
+              <span class="filter-group-label">Fabricante</span>
+              <div class="filter-chips" id="filterMarcaChips">
+                <button type="button" class="filter-chip active" data-value="todas" onclick="setSingleFilter('marca', 'todas', this, 'filterMarcaChips')">Todas as marcas</button>
+                <button type="button" class="filter-chip" data-value="intelbras" onclick="setSingleFilter('marca', 'intelbras', this, 'filterMarcaChips')">Intelbras</button>
+                <button type="button" class="filter-chip" data-value="papaiz" onclick="setSingleFilter('marca', 'papaiz', this, 'filterMarcaChips')">Papaiz</button>
+              </div>
+            </div>
+
+            <div class="filter-tab-panel" id="panel-alimentacao">
+              <span class="filter-group-label">Tipo de Alimentação</span>
+              <div class="filter-chips" id="filterAlimentacaoChips">
+                <button type="button" class="filter-chip active" data-value="todas" onclick="setSingleFilter('alimentacao', 'todas', this, 'filterAlimentacaoChips')">Todas</button>
+                <button type="button" class="filter-chip" data-value="pilhas" onclick="setSingleFilter('alimentacao', 'pilhas', this, 'filterAlimentacaoChips')">4 Pilhas AA</button>
+                <button type="button" class="filter-chip" data-value="recarregavel" onclick="setSingleFilter('alimentacao', 'recarregavel', this, 'filterAlimentacaoChips')">Bateria Recarregável</button>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div id="storeGrid" class="store-grid"></div>
@@ -1975,7 +2309,7 @@
     <!-- PÁGINA INDIVIDUAL DA FECHADURA -->
     <section id="produto-detalhe" class="page-section">
       <div class="container">
-        <button class="product-back-btn" onclick="openPage('loja', document.querySelectorAll('.nav-btn')[2])">
+        <button class="product-back-btn" onclick="openPage('loja', document.querySelectorAll('.nav-btn')[1])">
           ← Voltar para a Loja
         </button>
         <div id="productDetailContent"></div>
@@ -2046,52 +2380,6 @@
 
     // Catálogo de fechaduras disponíveis na Loja (cada item gera seu card e sua própria página)
     const CATALOGO_LOJA = [
-      {
-        id: 'intelbras-ifr-7000',
-        marca: 'Intelbras • Linha Izy Smart',
-        categoria: 'Embutir • Biometria • App',
-        nome: 'Fechadura Digital de Embutir c/ Maçaneta Intelbras IFR 7000 + Brinde',
-        pagamento: 'Cartão de crédito, débito, boleto ou PIX',
-        imagem: 'midias/loja/produto-ifr7000.webp',
-        resumo: 'A Fechadura Digital Intelbras IFR 7000 é uma fechadura inteligente da linha Izy Smart, desenvolvida para proporcionar controle de acesso por diferentes métodos de identificação. Possui leitor biométrico capacitivo integrado à maçaneta, teclado touch screen iluminado e conectividade com o aplicativo Izy Smart por meio de um hub de automação compatível.',
-        recursos: [
-          'Leitor biométrico capacitivo na maçaneta (até 100 digitais)',
-          'Teclado touch screen iluminado de 12 teclas',
-          '8 senhas de usuário + 1 senha de administrador',
-          'Cadastro de até 100 tags RFID (13,56 MHz MIFARE)',
-          'Abertura remota pelo aplicativo Izy Smart (mediante hub compatível, vendido separadamente)',
-          'Maçaneta reversível com travamento automático após o fechamento',
-          'Função Não Perturbe e alarme após 5 tentativas malsucedidas',
-          'Aviso sonoro e visual de bateria fraca',
-          'Abertura de emergência por chave mecânica ou bateria externa 9 V'
-        ],
-        compatibilidade: [
-          'Fechadura digital de embutir (mecanismo padrão ABNT 14913)',
-          'Compatível com portas de 30 mm a 60 mm de espessura',
-          'Ferro da maçaneta ajustado de fábrica para 30–45 mm, com ajuste para 46–60 mm',
-          'Instalação em ambientes internos, protegidos de chuva, umidade e sol direto',
-          'Altura de instalação recomendada: mínimo de 90 cm em relação ao piso',
-          'Resistência ao impacto de 300 kgf (alumínio, zinco e ABS)'
-        ],
-        especificacoes: [
-          ['Marca / Modelo', 'Intelbras IFR 7000 (Linha Izy Smart)'],
-          ['Tipo', 'Fechadura digital de embutir'],
-          ['Métodos de acesso', 'Biometria, senha, tag RFID, chave mecânica e app (via hub)'],
-          ['Capacidade', '100 digitais • 100 tags • 8 senhas + 1 admin'],
-          ['Alimentação', '6 Vdc (4 pilhas alcalinas AA inclusas)'],
-          ['Autonomia média', '10 meses (10 acessos diários)'],
-          ['Espessura da porta', '30 a 60 mm'],
-          ['Dimensões externas', '50 × 270 × 65,5 mm (L × A × P)'],
-          ['Dimensões internas', '50 × 270 × 80,5 mm (L × A × P)'],
-          ['Garantia', '2 anos pelo fabricante']
-        ],
-        embalagem: [
-          '1 Fechadura Digital Intelbras IFR 7000',
-          '4 pilhas alcalinas AA e 2 chaves mecânicas',
-          '3 tags adesivas de proximidade + 3 chaveiros de proximidade',
-          '1 gabarito de instalação, kit de fixação, manual de instalação e manual do usuário'
-        ]
-      },
       {
         id: 'intelbras-mfr-2030',
         marca: 'Intelbras • Linha Mibo Smart',
@@ -2220,6 +2508,422 @@
           '1 kit de fixação completo',
           'Manuais e gabaritos de instalação'
         ]
+      },
+      {
+        id: 'intelbras-mfd-2020-d',
+        marca: 'Intelbras • Linha Mibo Smart',
+        categoria: 'Sobrepor • Biometria • App',
+        nome: 'Fechadura Inteligente de Sobrepor Intelbras MFD 2020 D Preta',
+        pagamento: 'Cartão de crédito, débito, boleto ou PIX',
+        imagem: 'midias/loja/produto-mfd2020d.avif',
+        resumo: 'A Fechadura Inteligente de Sobrepor Intelbras MFD 2020 D une design moderno em acabamento preto com múltiplas formas de identificação. Permite abertura por biometria, senha numérica e tag RFID, além de gerenciamento remoto pelo aplicativo Mibo Smart mediante hub de automação compatível.',
+        recursos: [
+          'Leitor de impressão digital com cadastro de até 150 biometrias',
+          'Cadastro de até 155 senhas (administrador, usuários e visitantes) com função Senha Protegida',
+          'Cadastro de até 150 tags ou cartões de proximidade RFID (13,56 MHz MIFARE)',
+          'Integração com aplicativo Mibo Smart, Amazon Alexa e Google Assistente (requer Hub de Automação linha MCA, vendido separadamente)',
+          'Travamento automático ao fechar a porta, função Não Perturbe e alarme antiviolação',
+          'Aviso sonoro e visual de bateria fraca',
+          'Entrada USB-C de emergência para energização temporária via power bank ou fonte externa'
+        ],
+        compatibilidade: [
+          'Fechadura digital de sobrepor reversível (portas que abrem para a direita ou esquerda)',
+          'Compatível com portas de giro, pivotantes e de correr (madeira ou metal)',
+          'Indicada para portas com espessura de 25 mm a 70 mm',
+          'Resistência mecânica a impactos de até 300 kgf e durabilidade estimada em 120 mil ciclos'
+        ],
+        especificacoes: [
+          ['Marca / Modelo', 'Intelbras MFD 2020 D Preta (Linha Mibo Smart)'],
+          ['Tipo', 'Fechadura inteligente de sobrepor'],
+          ['Métodos de acesso', 'Biometria, senha numérica, tag RFID e app Mibo Smart (via hub MCA)'],
+          ['Capacidade', '150 biometrias • 150 tags • até 155 senhas'],
+          ['Alimentação', '4 pilhas alcalinas AA (emergência via porta USB-C)'],
+          ['Autonomia média', '10 a 12 meses (10 acessos diários)'],
+          ['Espessura da porta', '25 a 70 mm'],
+          ['Dimensões externas', '73 × 171 × 20 mm (L × A × P)'],
+          ['Dimensões internas', '75 × 200 × 49 mm (L × A × P)'],
+          ['Garantia', '3 anos pelo fabricante']
+        ],
+        embalagem: [
+          '1 Fechadura Digital Intelbras MFD 2020 D (unidades externa e interna)',
+          '4 pilhas alcalinas AA',
+          'Kit de fixação completo',
+          'Manuais e gabaritos de instalação'
+        ]
+      },
+      {
+        id: 'papaiz-sl140b',
+        marca: 'Papaiz (ASSA ABLOY) • Smart Lock',
+        categoria: 'Sobrepor • Biometria • Senha',
+        nome: 'Fechadura Digital de Sobrepor c/ Biometria Papaiz SL140B Preta',
+        pagamento: 'Cartão de crédito, débito, boleto ou PIX',
+        imagem: 'midias/loja/produto-papaiz-sl140b.avif',
+        resumo: 'A Fechadura Digital de Sobrepor Papaiz SL140B em acabamento preto fosco oferece abertura prática por biometria e senha numérica em um design compacto com puxador anatômico integrado. Conta com travamento automático, função senha falsa, modo privacidade e alimentação de emergência por bateria 9 V.',
+        recursos: [
+          'Leitor biométrico com cadastro de até 50 impressões digitais',
+          'Painel touch screen iluminado com cadastro de até 200 usuários por senha + senha Master administrativa',
+          'Função Senha Falsa (permite digitar números aleatórios antes ou depois da senha real)',
+          'Travamento automático ao fechar a porta e fechamento manual rápido pelo painel',
+          'Modo de privacidade interno, modo silencioso e alarmes de porta aberta e tentativa de arrombamento',
+          'Aviso visual e sonoro de bateria fraca',
+          'Alimentação de emergência externa por bateria de 9 V (9 Vdc)'
+        ],
+        compatibilidade: [
+          'Fechadura digital vertical de sobrepor com trinco reversível (abertura para direita ou esquerda)',
+          'Instalação prática sem cortes profundos na porta',
+          'Compatível com portas de 30 mm a 50 mm de espessura',
+          'Temperatura de operação de -10 °C a 55 °C'
+        ],
+        especificacoes: [
+          ['Marca / Modelo', 'Papaiz SL140B (ASSA ABLOY)'],
+          ['Tipo', 'Fechadura digital de sobrepor'],
+          ['Métodos de acesso', 'Biometria (impressão digital) e senha numérica'],
+          ['Capacidade', '50 biometrias • até 200 usuários por senha + Master'],
+          ['Alimentação', '6 Vdc (4 pilhas alcalinas AA + emergência 9 V)'],
+          ['Autonomia média', 'Aproximadamente 2.500 acionamentos'],
+          ['Espessura da porta', '30 a 50 mm'],
+          ['Dimensões aproximadas', '59 × 163 mm (L × A)'],
+          ['Garantia', '2 anos pelo fabricante']
+        ],
+        embalagem: [
+          '1 Fechadura Digital Papaiz SL140B (unidades externa e interna)',
+          '4 pilhas alcalinas AA',
+          'Kit de fixação e batente',
+          'Gabarito de instalação e manual do usuário'
+        ]
+      },
+      {
+        id: 'papaiz-sl140',
+        marca: 'Papaiz (ASSA ABLOY) • Smart Lock',
+        categoria: 'Sobrepor • Senha Touch',
+        nome: 'Fechadura Digital Eletrônica de Sobrepor Papaiz SL 140 Preta',
+        pagamento: 'Cartão de crédito, débito, boleto ou PIX',
+        imagem: 'midias/loja/produto-papaiz-sl140.avif',
+        resumo: 'A Fechadura Digital de Sobrepor Papaiz SL 140 em acabamento preto fosco traz praticidade e segurança com acesso por senha numérica em painel touch screen luminoso. Compacta e fácil de instalar, conta com travamento automático, função senha falsa, modo privacidade e alimentação de emergência por bateria 9 V.',
+        recursos: [
+          'Painel touch screen luminoso com cadastro de até 200 usuários por senha (4 a 8 dígitos) + senha Master administrativa',
+          'Função Senha Falsa (permite digitar números aleatórios antes ou depois da senha real)',
+          'Travamento automático por sensor magnético ao fechar a porta e fechamento manual rápido pelo painel',
+          'Modo de privacidade interno e modo silencioso para uso discreto',
+          'Alarmes sonoros contra tentativa de arrombamento e aviso de porta aberta',
+          'Aviso visual e sonoro de bateria fraca',
+          'Alimentação de emergência externa por bateria de 9 V (9 Vdc)'
+        ],
+        compatibilidade: [
+          'Fechadura digital vertical de sobrepor com trinco reversível (abertura para direita ou esquerda)',
+          'Instalação prática sem necessidade de grandes recortes na porta',
+          'Compatível com portas de 30 mm a 50 mm de espessura',
+          'Temperatura de operação de -10 °C a 55 °C'
+        ],
+        especificacoes: [
+          ['Marca / Modelo', 'Papaiz SL 140 (ASSA ABLOY)'],
+          ['Tipo', 'Fechadura digital de sobrepor'],
+          ['Métodos de acesso', 'Senha numérica (4 a 8 dígitos)'],
+          ['Capacidade', 'Até 200 usuários por senha + senha Master'],
+          ['Alimentação', '6 Vdc (4 pilhas alcalinas AA + emergência 9 V)'],
+          ['Autonomia média', 'Aproximadamente 2.500 acionamentos'],
+          ['Espessura da porta', '30 a 50 mm'],
+          ['Dimensões externas', '59 × 163 × 21 mm (L × A × P)'],
+          ['Garantia', '2 anos pelo fabricante (3 anos com instalador certificado)']
+        ],
+        embalagem: [
+          '1 Fechadura Digital Papaiz SL 140 (unidades externa e interna)',
+          '4 pilhas alcalinas AA',
+          'Kit de fixação e batente',
+          'Gabarito de instalação e manual do usuário'
+        ]
+      },
+      {
+        id: 'intelbras-ifr-7000',
+        marca: 'Intelbras • Linha Izy Smart',
+        categoria: 'Embutir • Biometria • App',
+        nome: 'Fechadura Digital de Embutir c/ Maçaneta Intelbras IFR 7000 + Brinde',
+        pagamento: 'Cartão de crédito, débito, boleto ou PIX',
+        imagem: 'midias/loja/produto-ifr7000.webp',
+        resumo: 'A Fechadura Digital Intelbras IFR 7000 é uma fechadura inteligente da linha Izy Smart, desenvolvida para proporcionar controle de acesso por diferentes métodos de identificação. Possui leitor biométrico capacitivo integrado à maçaneta, teclado touch screen iluminado e conectividade com o aplicativo Izy Smart por meio de um hub de automação compatível.',
+        recursos: [
+          'Leitor biométrico capacitivo na maçaneta (até 100 digitais)',
+          'Teclado touch screen iluminado de 12 teclas',
+          '8 senhas de usuário + 1 senha de administrador',
+          'Cadastro de até 100 tags RFID (13,56 MHz MIFARE)',
+          'Abertura remota pelo aplicativo Izy Smart (mediante hub compatível, vendido separadamente)',
+          'Maçaneta reversível com travamento automático após o fechamento',
+          'Função Não Perturbe e alarme após 5 tentativas malsucedidas',
+          'Aviso sonoro e visual de bateria fraca',
+          'Abertura de emergência por chave mecânica ou bateria externa 9 V'
+        ],
+        compatibilidade: [
+          'Fechadura digital de embutir (mecanismo padrão ABNT 14913)',
+          'Compatível com portas de 30 mm a 60 mm de espessura',
+          'Ferro da maçaneta ajustado de fábrica para 30–45 mm, com ajuste para 46–60 mm',
+          'Instalação em ambientes internos, protegidos de chuva, umidade e sol direto',
+          'Altura de instalação recomendada: mínimo de 90 cm em relação ao piso',
+          'Resistência ao impacto de 300 kgf (alumínio, zinco e ABS)'
+        ],
+        especificacoes: [
+          ['Marca / Modelo', 'Intelbras IFR 7000 (Linha Izy Smart)'],
+          ['Tipo', 'Fechadura digital de embutir'],
+          ['Métodos de acesso', 'Biometria, senha, tag RFID, chave mecânica e app (via hub)'],
+          ['Capacidade', '100 digitais • 100 tags • 8 senhas + 1 admin'],
+          ['Alimentação', '6 Vdc (4 pilhas alcalinas AA inclusas)'],
+          ['Autonomia média', '10 meses (10 acessos diários)'],
+          ['Espessura da porta', '30 a 60 mm'],
+          ['Dimensões externas', '50 × 270 × 65,5 mm (L × A × P)'],
+          ['Dimensões internas', '50 × 270 × 80,5 mm (L × A × P)'],
+          ['Garantia', '2 anos pelo fabricante']
+        ],
+        embalagem: [
+          '1 Fechadura Digital Intelbras IFR 7000',
+          '4 pilhas alcalinas AA e 2 chaves mecânicas',
+          '3 tags adesivas de proximidade + 3 chaveiros de proximidade',
+          '1 gabarito de instalação, kit de fixação, manual de instalação e manual do usuário'
+        ]
+      },
+      {
+        id: 'intelbras-mfd-3000-d',
+        marca: 'Intelbras • Linha Mibo Smart',
+        categoria: 'Embutir • Biometria • App',
+        nome: 'Fechadura Digital de Embutir c/ Maçaneta Intelbras MFD 3000 D',
+        pagamento: 'Cartão de crédito, débito, boleto ou PIX',
+        imagem: 'midias/loja/produto-mfd3000d.webp',
+        resumo: 'A Fechadura Digital de Embutir Intelbras MFD 3000 D com maçaneta une segurança física reforçada e automação residencial. Possui leitor biométrico integrado à maçaneta, teclado touch screen e conectividade com o aplicativo Mibo Smart mediante hub de automação compatível.',
+        recursos: [
+          'Leitor biométrico ergonômico integrado à maçaneta (até 150 impressões digitais)',
+          'Cadastro de até 155 senhas (1 administrador, 150 usuários e 4 visitantes) com função Senha Protegida',
+          'Integração com aplicativo Mibo Smart, Amazon Alexa e Google Assistente (requer Hub de Automação linha MCA, vendido separadamente)',
+          'Travamento automático ao fechar a porta, função Não Perturbe e alarme antiviolação',
+          'Aviso sonoro e visual de bateria fraca',
+          'Entrada USB-C de emergência para energização temporária via power bank ou fonte externa'
+        ],
+        compatibilidade: [
+          'Fechadura digital de embutir (mecanismo padrão ABNT 14913 de alta resistência)',
+          'Compatível com portas de giro e pivotantes de 30 mm a 60 mm de espessura',
+          'Estrutura em alumínio, zinco e ABS com resistência ao impacto de até 300 kgf',
+          'Instalação recomendada em ambientes internos, protegidos de chuva e sol direto'
+        ],
+        especificacoes: [
+          ['Marca / Modelo', 'Intelbras MFD 3000 D (Linha Mibo Smart)'],
+          ['Tipo', 'Fechadura digital de embutir com maçaneta'],
+          ['Métodos de acesso', 'Biometria, senha numérica e app Mibo Smart (via hub MCA)'],
+          ['Capacidade', '150 biometrias • até 155 senhas'],
+          ['Alimentação', '4 pilhas alcalinas AA (emergência via porta USB-C)'],
+          ['Autonomia média', 'Até 12 meses (10 acessos diários)'],
+          ['Espessura da porta', '30 a 60 mm'],
+          ['Dimensões externas', '67 × 225 × 26 mm (L × A × P)'],
+          ['Dimensões internas', '67 × 225 × 32 mm (L × A × P)'],
+          ['Garantia', '3 anos pelo fabricante']
+        ],
+        embalagem: [
+          '1 Fechadura Digital Intelbras MFD 3000 D (unidades externa e interna)',
+          'Mecanismo de embutir, batente e kit de fixação completo',
+          '4 pilhas alcalinas AA',
+          'Gabarito de instalação e manual do usuário'
+        ]
+      },
+      {
+        id: 'intelbras-mfd-3001-d',
+        marca: 'Intelbras • Linha Mibo Smart',
+        categoria: 'Embutir s/ Maçaneta • Biometria • App',
+        nome: 'Fechadura Inteligente de Embutir s/ Maçaneta Intelbras MFD 3001 D',
+        pagamento: 'Cartão de crédito, débito, boleto ou PIX',
+        imagem: 'midias/loja/produto-mfd3001d.jpg',
+        resumo: 'A Fechadura Inteligente de Embutir sem maçaneta Intelbras MFD 3001 D é ideal para portas com puxador ou pivotantes, combinando design discreto com segurança avançada. Conta com leitor biométrico frontal, teclado touch screen iluminado e conectividade com o aplicativo Mibo Smart mediante hub de automação compatível.',
+        recursos: [
+          'Sensor biométrico capacitivo frontal de alta precisão (até 150 impressões digitais)',
+          'Cadastro de até 155 senhas (1 administrador, 150 usuários e 4 visitantes) com função Senha Protegida',
+          'Teclado touch screen iluminado para fácil utilização em ambientes escuros',
+          'Integração com aplicativo Mibo Smart, Amazon Alexa e Google Assistente (requer Hub de Automação linha MCA, vendido separadamente)',
+          'Travamento automático ao fechar a porta e função Não Perturbe',
+          'Aviso sonoro e visual de bateria fraca',
+          'Entrada USB-C de emergência para energização temporária via power bank ou fonte externa'
+        ],
+        compatibilidade: [
+          'Fechadura digital de embutir sem maçaneta (ideal para portas pivotantes, de correr ou com puxador)',
+          'Mecanismo padrão ABNT para portas de madeira ou metal',
+          'Compatível com portas de 30 mm a 60 mm de espessura',
+          'Estrutura em alumínio, zinco e ABS com resistência a impactos de até 300 kgf'
+        ],
+        especificacoes: [
+          ['Marca / Modelo', 'Intelbras MFD 3001 D (Linha Mibo Smart)'],
+          ['Tipo', 'Fechadura inteligente de embutir sem maçaneta'],
+          ['Métodos de acesso', 'Biometria, senha numérica e app Mibo Smart (via hub MCA)'],
+          ['Capacidade', '150 biometrias • até 155 senhas'],
+          ['Alimentação', '4 pilhas alcalinas AA (emergência via porta USB-C)'],
+          ['Autonomia média', '10 a 12 meses (10 acessos diários)'],
+          ['Espessura da porta', '30 a 60 mm'],
+          ['Dimensões externas', '67 × 225 × 26 mm (L × A × P)'],
+          ['Garantia', '3 anos pelo fabricante']
+        ],
+        embalagem: [
+          '1 Fechadura Digital Intelbras MFD 3001 D (unidades externa e interna)',
+          'Mecanismo de embutir, batente, contratestas, calços e kit de fixação',
+          '4 pilhas alcalinas AA',
+          'Gabarito de instalação e manuais do usuário'
+        ]
+      },
+      {
+        id: 'intelbras-mfd-7001-d',
+        marca: 'Intelbras • Linha Mibo Smart',
+        categoria: 'Embutir s/ Maçaneta • Biometria • Tag RFID',
+        nome: 'Fechadura Inteligente de Embutir s/ Maçaneta Intelbras MFD 7001 D',
+        pagamento: 'Cartão de crédito, débito, boleto ou PIX',
+        imagem: 'midias/loja/produto-mfd7001d.avif',
+        resumo: 'A Fechadura Inteligente de Embutir sem maçaneta Intelbras MFD 7001 D foi projetada para portas com puxador ou pivotantes, reunindo biometria, senha numérica, tag RFID e chave mecânica. Também permite gerenciamento remoto pelo aplicativo Mibo Smart mediante hub de automação compatível.',
+        recursos: [
+          'Leitor biométrico de alta precisão com cadastro de até 150 digitais',
+          'Cadastro de até 155 senhas (1 administrador, 150 usuários e 4 visitantes) com função Senha Protegida',
+          'Cadastro de até 150 tags ou chaveiros de proximidade RFID',
+          'Acompanha 2 chaves mecânicas para abertura de contingência',
+          'Integração com aplicativo Mibo Smart e Amazon Alexa (requer Hub de Automação linha MCA, vendido separadamente)',
+          'Travamento automático ao fechar a porta e função Não Perturbe',
+          'Aviso sonoro/visual de bateria fraca e entrada USB-C de emergência'
+        ],
+        compatibilidade: [
+          'Fechadura digital de embutir sem maçaneta (padrão ABNT 14913, ideal para portas com puxadores)',
+          'Compatível com portas de giro e pivotantes (madeira ou metal)',
+          'Indicada para portas com espessura de 30 mm a 60 mm',
+          'Instalação recomendada em ambientes internos, protegidos de chuva e sol direto'
+        ],
+        especificacoes: [
+          ['Marca / Modelo', 'Intelbras MFD 7001 D (Linha Mibo Smart)'],
+          ['Tipo', 'Fechadura inteligente de embutir sem maçaneta'],
+          ['Métodos de acesso', 'Biometria, senha, tag RFID, chave mecânica e app Mibo Smart (via hub MCA)'],
+          ['Capacidade', '150 digitais • 150 tags • até 155 senhas'],
+          ['Alimentação', '6 Vdc (4 pilhas alcalinas AA inclusas + emergência via USB-C)'],
+          ['Autonomia média', 'Até 12 meses (10 acessos diários)'],
+          ['Espessura da porta', '30 a 60 mm'],
+          ['Garantia', '3 anos pelo fabricante']
+        ],
+        embalagem: [
+          '1 Fechadura Digital Intelbras MFD 7001 D (unidades externa e interna)',
+          '4 pilhas alcalinas AA e 2 chaves mecânicas',
+          '1 kit de fixação completo',
+          'Manuais e gabaritos de instalação'
+        ]
+      },
+      {
+        id: 'intelbras-mfd-7000-d',
+        marca: 'Intelbras • Linha Mibo Smart',
+        categoria: 'Embutir • Biometria • Tag RFID',
+        nome: 'Fechadura Inteligente de Embutir c/ Maçaneta Intelbras MFD 7000 D',
+        pagamento: 'Cartão de crédito, débito, boleto ou PIX',
+        imagem: 'midias/loja/produto-mfd7000d.jpg',
+        resumo: 'A Fechadura Inteligente de Embutir com maçaneta Intelbras MFD 7000 D oferece alta segurança e design sofisticado em acabamento preto para portas de madeira ou metal. Conta com biometria, senha numérica, tag RFID, chave mecânica e gerenciamento remoto pelo aplicativo Mibo Smart mediante hub de automação compatível.',
+        recursos: [
+          'Leitor biométrico integrado à maçaneta com cadastro de até 150 digitais',
+          'Cadastro de até 155 senhas (1 administrador, 150 usuários e 4 visitantes) com função Senha Protegida',
+          'Cadastro de até 150 tags ou chaveiros de proximidade RFID (13,56 MHz MIFARE)',
+          'Acompanha 2 chaves mecânicas para abertura de contingência',
+          'Integração com aplicativo Mibo Smart e Amazon Alexa (requer Hub de Automação linha MCA, vendido separadamente)',
+          'Travamento automático ao fechar a porta, função Não Perturbe e alarme antiviolação',
+          'Aviso sonoro/visual de bateria fraca e entrada USB-C de emergência'
+        ],
+        compatibilidade: [
+          'Fechadura digital de embutir com maçaneta (mecanismo padrão ABNT 14913)',
+          'Compatível com portas de giro e pivotantes (madeira ou metal)',
+          'Indicada para portas com espessura de 30 mm a 60 mm',
+          'Estrutura em alumínio, zinco e ABS com resistência ao impacto de até 300 kgf'
+        ],
+        especificacoes: [
+          ['Marca / Modelo', 'Intelbras MFD 7000 D (Linha Mibo Smart)'],
+          ['Tipo', 'Fechadura inteligente de embutir com maçaneta'],
+          ['Métodos de acesso', 'Biometria, senha, tag RFID, chave mecânica e app Mibo Smart (via hub MCA)'],
+          ['Capacidade', '150 digitais • 150 tags • até 155 senhas'],
+          ['Alimentação', '6 Vdc (4 pilhas alcalinas AA inclusas + emergência via USB-C)'],
+          ['Autonomia média', 'Até 12 meses (10 acessos diários)'],
+          ['Espessura da porta', '30 a 60 mm'],
+          ['Dimensões externas', '62,1 × 324 × 66 mm (L × A × P)'],
+          ['Dimensões internas', '68 × 323,8 × 72,5 mm (L × A × P)'],
+          ['Garantia', '3 anos pelo fabricante']
+        ],
+        embalagem: [
+          '1 Fechadura Digital Intelbras MFD 7000 D (unidades externa e interna)',
+          'Mecanismo de embutir, batente e kit de fixação completo',
+          '4 pilhas alcalinas AA e 2 chaves mecânicas',
+          'Manuais e gabaritos de instalação'
+        ]
+      },
+      {
+        id: 'papaiz-lume',
+        marca: 'Papaiz (ASSA ABLOY) • Linha Lume',
+        categoria: 'Embutir • Biometria • Senha',
+        nome: 'Fechadura Eletrônica Digital Lume Biométrica c/ Senha Papaiz',
+        pagamento: 'Cartão de crédito, débito, boleto ou PIX',
+        imagem: 'midias/loja/produto-papaiz-lume.avif',
+        resumo: 'A Fechadura Eletrônica Digital de Embutir Papaiz Lume combina design moderno em acabamento preto com abertura por biometria, senha numérica e chave mecânica. Possui guia de voz em português, maçaneta reversível, travamento automático e alimentação de emergência via USB.',
+        recursos: [
+          'Leitor biométrico com cadastro de até 50 usuários por impressão digital',
+          'Teclado digital touch screen com cadastro de até 100 senhas (4 a 10 dígitos) + senha Master',
+          'Guia de voz em português para auxiliar na configuração e no uso diário',
+          'Acompanha 2 chaves mecânicas para abertura manual de emergência',
+          'Função Senha Falsa (permite digitar números aleatórios antes ou depois da senha real)',
+          'Travamento automático ao fechar a porta, modo privacidade, modo silencioso e alertas de operação',
+          'Aviso visual/sonoro de bateria fraca e entrada de emergência externa USB para power bank'
+        ],
+        compatibilidade: [
+          'Fechadura digital de embutir com maçaneta reversível (abertura para direita ou esquerda)',
+          'Indicada para portas de ambientes internos com espessura de 30 mm a 45 mm',
+          'Temperatura de operação de -10 °C a 60 °C'
+        ],
+        especificacoes: [
+          ['Marca / Modelo', 'Papaiz Lume (ASSA ABLOY)'],
+          ['Tipo', 'Fechadura eletrônica digital de embutir com maçaneta'],
+          ['Métodos de acesso', 'Biometria, senha numérica e chave mecânica'],
+          ['Capacidade', '50 digitais • até 100 senhas + senha Master'],
+          ['Alimentação', '6 Vdc (4 pilhas alcalinas AA + emergência via USB)'],
+          ['Autonomia média', 'Aproximadamente 2.500 acionamentos'],
+          ['Espessura da porta', '30 a 45 mm'],
+          ['Garantia', '1 ano pelo fabricante (+ 1 ano adicional com instalador certificado)']
+        ],
+        embalagem: [
+          '1 Fechadura Digital Papaiz Lume (unidades externa e interna + máquina de embutir)',
+          '4 pilhas alcalinas AA e 2 chaves mecânicas',
+          'Kit de fixação e batente',
+          'Gabarito de instalação e manual do usuário'
+        ]
+      },
+      {
+        id: 'intelbras-mfw-5000',
+        marca: 'Intelbras • Linha Mibo Smart',
+        categoria: 'Embutir • Wi-Fi Integrado • Biometria',
+        nome: 'Fechadura Inteligente Wi-Fi de Embutir Intelbras MFW 5000',
+        pagamento: 'Cartão de crédito, débito, boleto ou PIX',
+        imagem: 'midias/loja/produto-mfw5000.jpg',
+        resumo: 'A Fechadura Inteligente Intelbras MFW 5000 é um modelo de embutir com Wi-Fi Dual Band integrado (2,4 GHz e 5 GHz), dispensando hub externo. Oferece 5 formas de acesso — biometria, senha, tag RFID, aplicativo Mibo Smart e chave física — com autonomia que pode chegar a 16 meses.',
+        recursos: [
+          'Wi-Fi Dual Band integrado (2,4 GHz e 5 GHz) com conexão direta ao app Mibo Smart sem precisar de hub',
+          'Leitor biométrico na maçaneta (até 100 digitais), até 100 senhas (com Senha Protegida) e até 100 tags RFID',
+          'Abertura remota pelo aplicativo, histórico de acessos em tempo real e senhas temporárias por dia e horário',
+          'Acompanha 2 chaves mecânicas para abertura de emergência',
+          'Travamento automático ao fechar a porta + segunda trava mecânica ao levantar a maçaneta (300 kgf)',
+          'Modos de autonomia configuráveis com modo econômico automático ao atingir 20% de bateria',
+          'Entrada USB-C de emergência para energização temporária via power bank'
+        ],
+        compatibilidade: [
+          'Fechadura digital de embutir com maçaneta reversível (abertura para ambos os lados)',
+          'Mecanismo padrão ABNT 14913 com durabilidade testada de até 120 mil ciclos',
+          'Compatível com portas de madeira (de giro ou pivotantes) com espessura de 30 mm a 50 mm',
+          'Instalação recomendada em ambientes internos e cobertos, protegidos de sol e chuva diretos'
+        ],
+        especificacoes: [
+          ['Marca / Modelo', 'Intelbras MFW 5000 Wi-Fi (Linha Mibo Smart)'],
+          ['Tipo', 'Fechadura inteligente de embutir com maçaneta'],
+          ['Conectividade', 'Wi-Fi Dual Band integrado (2,4 GHz e 5 GHz — dispensa hub)'],
+          ['Métodos de acesso', 'Biometria, senha, tag RFID, app Mibo Smart e chave mecânica'],
+          ['Capacidade', '100 digitais • 100 senhas • 100 tags RFID'],
+          ['Alimentação', '4 pilhas alcalinas AA inclusas (emergência via porta USB-C)'],
+          ['Autonomia média', 'Até 16 meses (conforme modo de operação e uso)'],
+          ['Espessura da porta', '30 a 50 mm'],
+          ['Dimensões externas', '67 × 270 × 24,4 mm (L × A × P)'],
+          ['Dimensões internas', '66 × 270 × 23 mm (L × A × P)'],
+          ['Garantia', '3 anos pelo fabricante']
+        ],
+        embalagem: [
+          '1 Fechadura Digital Intelbras MFW 5000 (unidades externa e interna)',
+          'Mecanismo de embutir ABNT 14913 e kit de fixação completo',
+          '4 pilhas alcalinas AA e 2 chaves mecânicas',
+          'Gabarito de instalação e manuais do usuário'
+        ]
       }
     ];
 
@@ -2235,11 +2939,188 @@
       return `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(msg)}`;
     }
 
+    const STORE_FILTERS = {
+      busca: '',
+      instalacao: 'todas',
+      aberturas: new Set(),
+      conectividade: 'todas',
+      marca: 'todas',
+      alimentacao: 'todas'
+    };
+
+    function getProdutoMeta(produto) {
+      const texto = [
+        produto.nome,
+        produto.marca,
+        produto.categoria,
+        produto.resumo,
+        ...(produto.recursos || []),
+        ...(produto.compatibilidade || []),
+        ...(produto.especificacoes || []).flat()
+      ].join(' ').toLowerCase();
+
+      const cat = (produto.categoria || '').toLowerCase();
+      const metodosSpec = ((produto.especificacoes || []).find(([k]) => k.toLowerCase().includes('métodos')) || ['', ''])[1].toLowerCase();
+      const alimentacaoSpec = ((produto.especificacoes || []).find(([k]) => k.toLowerCase().includes('alimenta')) || ['', ''])[1].toLowerCase();
+
+      let instalacao = 'embutir-com-macaneta';
+      if (cat.includes('sobrepor')) {
+        instalacao = 'sobrepor';
+      } else if (cat.includes('s/ maçaneta') || texto.includes('sem maçaneta')) {
+        instalacao = 'embutir-sem-macaneta';
+      }
+
+      const aberturas = new Set();
+      if (metodosSpec.includes('facial') || texto.includes('reconhecimento facial')) aberturas.add('facial');
+      if (metodosSpec.includes('palma') || texto.includes('palma da mão')) aberturas.add('palma');
+      if (
+        metodosSpec.includes('biometria') ||
+        cat.includes('biometria') ||
+        cat.includes('biométrica') ||
+        texto.includes('impressão digital') ||
+        texto.includes('impressões digitais') ||
+        texto.includes('biometrias')
+      ) {
+        aberturas.add('biometria');
+      }
+      if (metodosSpec.includes('tag') || texto.includes('tag rfid') || texto.includes('tags rfid')) aberturas.add('tag');
+      if (metodosSpec.includes('chave') || texto.includes('chave mecânica') || texto.includes('chaves mecânicas')) aberturas.add('chave');
+      if (metodosSpec.includes('app') || texto.includes('aplicativo')) aberturas.add('app');
+
+      let conectividade = 'local';
+      if (texto.includes('dispensa hub') || texto.includes('wi-fi dual band integrado') || texto.includes('sem precisar de hub')) {
+        conectividade = 'wifi-integrado';
+      } else if (aberturas.has('app')) {
+        conectividade = 'app-hub';
+      }
+
+      const marca = texto.includes('papaiz') ? 'papaiz' : (texto.includes('intelbras') ? 'intelbras' : 'outra');
+      const alimentacao = (alimentacaoSpec.includes('recarregável') || texto.includes('bateria de lítio recarregável'))
+        ? 'recarregavel'
+        : 'pilhas';
+
+      return { texto, instalacao, aberturas, conectividade, marca, alimentacao };
+    }
+
+    function selectFilterTab(tabName, btn) {
+      document.querySelectorAll('.filter-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.filter-tab-panel').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const panel = document.getElementById('panel-' + tabName);
+      if (panel) panel.classList.add('active');
+    }
+
+    function setStoreSearch(value) {
+      STORE_FILTERS.busca = value.trim().toLowerCase();
+      renderStore();
+    }
+
+    function setSingleFilter(key, value, btn, containerId) {
+      STORE_FILTERS[key] = value;
+      document.querySelectorAll(`#${containerId} .filter-chip`).forEach(c => c.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderStore();
+    }
+
+    function toggleAberturaFilter(value, btn) {
+      if (STORE_FILTERS.aberturas.has(value)) {
+        STORE_FILTERS.aberturas.delete(value);
+        if (btn) btn.classList.remove('active');
+      } else {
+        STORE_FILTERS.aberturas.add(value);
+        if (btn) btn.classList.add('active');
+      }
+      renderStore();
+    }
+
+    function updateFilterTabBadges() {
+      const badges = {
+        instalacao: STORE_FILTERS.instalacao !== 'todas' ? 1 : 0,
+        abertura: STORE_FILTERS.aberturas.size,
+        conectividade: STORE_FILTERS.conectividade !== 'todas' ? 1 : 0,
+        marca: STORE_FILTERS.marca !== 'todas' ? 1 : 0,
+        alimentacao: STORE_FILTERS.alimentacao !== 'todas' ? 1 : 0
+      };
+      Object.entries(badges).forEach(([key, count]) => {
+        const el = document.getElementById('badge-' + key);
+        if (!el) return;
+        el.textContent = count;
+        el.classList.toggle('visible', count > 0);
+      });
+    }
+
+    function clearStoreFilters() {
+      STORE_FILTERS.busca = '';
+      STORE_FILTERS.instalacao = 'todas';
+      STORE_FILTERS.aberturas.clear();
+      STORE_FILTERS.conectividade = 'todas';
+      STORE_FILTERS.marca = 'todas';
+      STORE_FILTERS.alimentacao = 'todas';
+
+      const searchInput = document.getElementById('storeSearchInput');
+      if (searchInput) searchInput.value = '';
+      ['filterInstalacaoChips', 'filterConectividadeChips', 'filterMarcaChips', 'filterAlimentacaoChips'].forEach(id => {
+        document.querySelectorAll(`#${id} .filter-chip`).forEach(c => {
+          c.classList.toggle('active', c.dataset.value === 'todas');
+        });
+      });
+      document.querySelectorAll('#filterAberturaChips .filter-chip').forEach(c => c.classList.remove('active'));
+
+      renderStore();
+    }
+
     function renderStore() {
       const grid = document.getElementById('storeGrid');
       if (!grid) return;
 
-      grid.innerHTML = CATALOGO_LOJA.map(produto => {
+      const filtrados = CATALOGO_LOJA.filter(produto => {
+        const meta = getProdutoMeta(produto);
+
+        if (STORE_FILTERS.busca && !meta.texto.includes(STORE_FILTERS.busca)) return false;
+        if (STORE_FILTERS.instalacao !== 'todas' && meta.instalacao !== STORE_FILTERS.instalacao) return false;
+        for (const ab of STORE_FILTERS.aberturas) {
+          if (!meta.aberturas.has(ab)) return false;
+        }
+        if (STORE_FILTERS.conectividade !== 'todas' && meta.conectividade !== STORE_FILTERS.conectividade) return false;
+        if (STORE_FILTERS.marca !== 'todas' && meta.marca !== STORE_FILTERS.marca) return false;
+        if (STORE_FILTERS.alimentacao !== 'todas' && meta.alimentacao !== STORE_FILTERS.alimentacao) return false;
+
+        return true;
+      });
+
+      const countEl = document.getElementById('storeFilterCount');
+      if (countEl) {
+        countEl.textContent = filtrados.length === 1
+          ? '1 fechadura encontrada'
+          : `${filtrados.length} fechaduras encontradas`;
+      }
+
+      const temFiltroAtivo = Boolean(
+        STORE_FILTERS.busca ||
+        STORE_FILTERS.instalacao !== 'todas' ||
+        STORE_FILTERS.aberturas.size > 0 ||
+        STORE_FILTERS.conectividade !== 'todas' ||
+        STORE_FILTERS.marca !== 'todas' ||
+        STORE_FILTERS.alimentacao !== 'todas'
+      );
+      const clearBtn = document.getElementById('storeClearBtn');
+      if (clearBtn) clearBtn.classList.toggle('visible', temFiltroAtivo);
+      updateFilterTabBadges();
+
+      if (filtrados.length === 0) {
+        grid.innerHTML = `
+          <div class="store-empty-state">
+            <h4>Nenhuma fechadura encontrada com esses filtros</h4>
+            <p>Tente remover alguns filtros ou fale com nossa equipe no WhatsApp para recomendarmos o modelo ideal para a sua porta.</p>
+            <button type="button" class="btn-store-view" style="width: auto; padding: 0.7rem 1.4rem;" onclick="clearStoreFilters()">
+              Limpar Filtros
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtrados.map(produto => {
         const preco = getProdutoPreco(produto);
         const pagamento = produto.pagamento || PAGAMENTO_PADRAO_LOJA;
         return `
@@ -2294,7 +3175,7 @@
     function openProductPage(productId, updateHash = true) {
       const produto = CATALOGO_LOJA.find(item => item.id === productId);
       if (!produto) {
-        openPage('loja', document.querySelectorAll('.nav-btn')[2], updateHash);
+        openPage('loja', document.querySelectorAll('.nav-btn')[1], updateHash);
         return;
       }
 
@@ -2357,6 +3238,20 @@
             </table>
           </div>
         </div>
+
+        <div class="action-cta-section" style="margin-top: 2rem;">
+          <h3>Ficou com alguma dúvida ou quer fazer um orçamento?</h3>
+          <p>Fale diretamente com nossa equipe pelo WhatsApp para consultar o valor da <strong>${produto.nome}</strong>, formas de pagamento e instalação na sua porta.</p>
+          <a href="${buyLink}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-pulse">
+            <span>📲</span> Falar no WhatsApp sobre este Produto
+          </a>
+        </div>
+
+        <div style="margin-top: 1.75rem; display: flex; justify-content: center;">
+          <button type="button" class="product-back-btn" style="margin-bottom: 0;" onclick="openPage('loja', document.querySelectorAll('.nav-btn')[1])">
+            ← Voltar para a Loja
+          </button>
+        </div>
       `;
 
       // Exibe a página individual da fechadura mantendo a aba Loja destacada
@@ -2366,7 +3261,7 @@
 
       const buttons = document.querySelectorAll('.nav-btn');
       buttons.forEach(btn => btn.classList.remove('active'));
-      if (buttons[2]) buttons[2].classList.add('active');
+      if (buttons[1]) buttons[1].classList.add('active');
 
       const targetHash = '#produto=' + produto.id;
       if (updateHash && window.location.hash !== targetHash) {
