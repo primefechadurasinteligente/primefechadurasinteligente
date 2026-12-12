@@ -2041,6 +2041,7 @@
 
   <script>
     const WHATSAPP_NUMERO = '5534996613101';
+    const EXIBIR_PRECOS_LOJA = false;
 
     // Catálogo de fechaduras disponíveis na Loja (cada item gera seu card e sua própria página)
     const CATALOGO_LOJA = [
@@ -2049,7 +2050,6 @@
         marca: 'Intelbras • Linha Izy Smart',
         categoria: 'Embutir • Biometria • App',
         nome: 'Fechadura Digital de Embutir c/ Maçaneta Intelbras IFR 7000 + Brinde',
-        preco: 'R$ 959,99',
         pagamento: 'Cartão de crédito, débito ou PIX',
         imagem: 'midias/loja/produto-ifr7000.webp',
         resumo: 'A Fechadura Digital Intelbras IFR 7000 é uma fechadura inteligente da linha Izy Smart, desenvolvida para proporcionar controle de acesso por diferentes métodos de identificação. Possui leitor biométrico capacitivo integrado à maçaneta, teclado touch screen iluminado e conectividade com o aplicativo Izy Smart por meio de um hub de automação compatível.',
@@ -2096,7 +2096,6 @@
         marca: 'Intelbras • Linha Mibo Smart',
         categoria: 'Sobrepor • Reconhecimento Facial • App',
         nome: 'Fechadura Inteligente Intelbras MFR 2030 com Reconhecimento Facial',
-        preco: 'R$ 1.187,41',
         pagamento: 'À vista no PIX ou cartão de crédito',
         imagem: 'midias/loja/produto-mfr2030.webp',
         resumo: 'A Fechadura Inteligente Intelbras MFR 2030 é uma fechadura de sobrepor com reconhecimento facial de alta precisão e tecnologia antifraude. Conta com radar de aproximação que ativa a leitura automaticamente, além de abertura por senha, tag RFID e gerenciamento pelo aplicativo Mibo Smart mediante hub de automação compatível.',
@@ -2139,8 +2138,15 @@
       }
     ];
 
+    function getProdutoPreco(produto) {
+      return EXIBIR_PRECOS_LOJA && produto.preco ? produto.preco : '';
+    }
+
     function buildWhatsAppBuyLink(produto) {
-      const msg = `Olá! Estava na Loja do site da Prime Fechaduras Inteligente e quero comprar a ${produto.nome} (${produto.preco}).`;
+      const preco = getProdutoPreco(produto);
+      const msg = preco
+        ? `Olá! Estava na Loja do site da Prime Fechaduras Inteligente e quero comprar a ${produto.nome} (${preco}).`
+        : `Olá! Estava na Loja do site da Prime Fechaduras Inteligente e quero consultar o valor e saber mais sobre a ${produto.nome}.`;
       return `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(msg)}`;
     }
 
@@ -2148,7 +2154,9 @@
       const grid = document.getElementById('storeGrid');
       if (!grid) return;
 
-      grid.innerHTML = CATALOGO_LOJA.map(produto => `
+      grid.innerHTML = CATALOGO_LOJA.map(produto => {
+        const preco = getProdutoPreco(produto);
+        return `
         <article class="store-card" onclick="openProductPage('${produto.id}')">
           <div class="store-img-wrapper">
             <img src="${produto.imagem}" alt="${produto.nome}" />
@@ -2157,14 +2165,15 @@
           <h4>${produto.nome}</h4>
           <p class="store-card-desc">${produto.resumo.slice(0, 125)}...</p>
           <div class="store-price-row">
-            <span class="store-price">${produto.preco}</span>
-            <span class="store-payment-note">${produto.pagamento}</span>
+            ${preco ? `<span class="store-price">${preco}</span>` : ''}
+            ${produto.pagamento ? `<span class="store-payment-note">${produto.pagamento}</span>` : ''}
           </div>
           <button type="button" class="btn-store-view" onclick="event.stopPropagation(); openProductPage('${produto.id}')">
-            Ver Detalhes e Comprar
+            Ver Detalhes e Consultar
           </button>
         </article>
-      `).join('');
+      `;
+      }).join('');
     }
 
     function openPage(pageId, clickedBtn, updateHash = true) {
@@ -2205,6 +2214,7 @@
 
       const container = document.getElementById('productDetailContent');
       const buyLink = buildWhatsAppBuyLink(produto);
+      const preco = getProdutoPreco(produto);
 
       container.innerHTML = `
         <div class="product-detail-box">
@@ -2218,10 +2228,10 @@
             <p class="product-summary">${produto.resumo}</p>
 
             <div class="product-buy-box">
-              <div class="product-buy-price">${produto.preco}</div>
-              <div class="product-buy-sub">${produto.pagamento}</div>
+              ${preco ? `<div class="product-buy-price">${preco}</div>` : ''}
+              ${produto.pagamento ? `<div class="product-buy-sub">${produto.pagamento}</div>` : ''}
               <a href="${buyLink}" target="_blank" rel="noopener noreferrer" class="btn-buy-whatsapp">
-                <span>📲</span> Comprar pelo WhatsApp
+                <span>📲</span> ${preco ? 'Comprar pelo WhatsApp' : 'Consultar Valor no WhatsApp'}
               </a>
             </div>
 
