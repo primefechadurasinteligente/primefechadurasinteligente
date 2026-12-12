@@ -2042,6 +2042,7 @@
   <script>
     const WHATSAPP_NUMERO = '5534996613101';
     const EXIBIR_PRECOS_LOJA = false;
+    const PAGAMENTO_PADRAO_LOJA = 'Cartão de crédito, débito, boleto ou PIX';
 
     // Catálogo de fechaduras disponíveis na Loja (cada item gera seu card e sua própria página)
     const CATALOGO_LOJA = [
@@ -2050,7 +2051,7 @@
         marca: 'Intelbras • Linha Izy Smart',
         categoria: 'Embutir • Biometria • App',
         nome: 'Fechadura Digital de Embutir c/ Maçaneta Intelbras IFR 7000 + Brinde',
-        pagamento: 'Cartão de crédito, débito ou PIX',
+        pagamento: 'Cartão de crédito, débito, boleto ou PIX',
         imagem: 'midias/loja/produto-ifr7000.webp',
         resumo: 'A Fechadura Digital Intelbras IFR 7000 é uma fechadura inteligente da linha Izy Smart, desenvolvida para proporcionar controle de acesso por diferentes métodos de identificação. Possui leitor biométrico capacitivo integrado à maçaneta, teclado touch screen iluminado e conectividade com o aplicativo Izy Smart por meio de um hub de automação compatível.',
         recursos: [
@@ -2096,7 +2097,7 @@
         marca: 'Intelbras • Linha Mibo Smart',
         categoria: 'Sobrepor • Reconhecimento Facial • App',
         nome: 'Fechadura Inteligente Intelbras MFR 2030 com Reconhecimento Facial',
-        pagamento: 'À vista no PIX ou cartão de crédito',
+        pagamento: 'Cartão de crédito, débito, boleto ou PIX',
         imagem: 'midias/loja/produto-mfr2030.webp',
         resumo: 'A Fechadura Inteligente Intelbras MFR 2030 é uma fechadura de sobrepor com reconhecimento facial de alta precisão e tecnologia antifraude. Conta com radar de aproximação que ativa a leitura automaticamente, além de abertura por senha, tag RFID e gerenciamento pelo aplicativo Mibo Smart mediante hub de automação compatível.',
         recursos: [
@@ -2156,6 +2157,7 @@
 
       grid.innerHTML = CATALOGO_LOJA.map(produto => {
         const preco = getProdutoPreco(produto);
+        const pagamento = produto.pagamento || PAGAMENTO_PADRAO_LOJA;
         return `
         <article class="store-card" onclick="openProductPage('${produto.id}')">
           <div class="store-img-wrapper">
@@ -2166,7 +2168,7 @@
           <p class="store-card-desc">${produto.resumo.slice(0, 125)}...</p>
           <div class="store-price-row">
             ${preco ? `<span class="store-price">${preco}</span>` : ''}
-            ${produto.pagamento ? `<span class="store-payment-note">${produto.pagamento}</span>` : ''}
+            <span class="store-payment-note">${pagamento}</span>
           </div>
           <button type="button" class="btn-store-view" onclick="event.stopPropagation(); openProductPage('${produto.id}')">
             Ver Detalhes e Consultar
@@ -2215,6 +2217,7 @@
       const container = document.getElementById('productDetailContent');
       const buyLink = buildWhatsAppBuyLink(produto);
       const preco = getProdutoPreco(produto);
+      const pagamento = produto.pagamento || PAGAMENTO_PADRAO_LOJA;
 
       container.innerHTML = `
         <div class="product-detail-box">
@@ -2229,7 +2232,7 @@
 
             <div class="product-buy-box">
               ${preco ? `<div class="product-buy-price">${preco}</div>` : ''}
-              ${produto.pagamento ? `<div class="product-buy-sub">${produto.pagamento}</div>` : ''}
+              <div class="product-buy-sub">${pagamento}</div>
               <a href="${buyLink}" target="_blank" rel="noopener noreferrer" class="btn-buy-whatsapp">
                 <span>📲</span> ${preco ? 'Comprar pelo WhatsApp' : 'Consultar Valor no WhatsApp'}
               </a>
