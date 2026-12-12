@@ -992,6 +992,337 @@
       color: var(--text-light);
     }
 
+    /* Loja de Fechaduras e Página Individual do Produto */
+    .store-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 275px), 340px));
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .store-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 1.5rem;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .store-card:hover {
+      transform: translateY(-3px);
+      border-color: #38bdf8;
+      box-shadow: 0 10px 26px rgba(11, 19, 32, 0.1);
+    }
+
+    .store-img-wrapper {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #ffffff;
+      border: 1px solid #f1f5f9;
+      border-radius: 10px;
+      padding: 0.75rem;
+      margin-bottom: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .store-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .store-card:hover .store-img-wrapper img {
+      transform: scale(1.04);
+    }
+
+    .store-badge {
+      display: inline-block;
+      width: fit-content;
+      background: rgba(29, 112, 184, 0.1);
+      color: var(--primary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 50px;
+      margin-bottom: 0.65rem;
+    }
+
+    .store-card h4 {
+      font-size: 1.1rem;
+      color: var(--bg-dark);
+      line-height: 1.35;
+      margin-bottom: 0.5rem;
+    }
+
+    .store-card-desc {
+      font-size: 0.9rem;
+      color: #64748b;
+      line-height: 1.45;
+      margin-bottom: 1rem;
+    }
+
+    .store-price-row {
+      margin-top: auto;
+      padding-top: 0.9rem;
+      border-top: 1px solid #f1f5f9;
+      margin-bottom: 1rem;
+    }
+
+    .store-price {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #0b1320;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .store-payment-note {
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    .btn-store-view {
+      width: 100%;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.85rem 1.2rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      text-align: center;
+    }
+
+    .btn-store-view:hover {
+      background: var(--primary-hover);
+    }
+
+    .store-more-note {
+      margin: 2.5rem auto 0;
+      max-width: 720px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      color: #475569;
+      font-size: 0.95rem;
+    }
+
+    .store-more-note strong {
+      color: var(--bg-dark);
+    }
+
+    /* Página Individual da Fechadura */
+    .product-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--bg-dark);
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 1.5rem;
+      transition: all 0.2s ease;
+    }
+
+    .product-back-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .product-detail-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 2rem;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.05);
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 2.2rem;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .product-gallery {
+      background: #ffffff;
+      border: 1px solid #f1f5f9;
+      border-radius: 12px;
+      padding: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 1 / 1;
+      max-height: 420px;
+      width: 100%;
+    }
+
+    .product-gallery img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .product-info {
+      min-width: 0;
+    }
+
+    .product-info h2 {
+      font-size: 1.75rem;
+      color: var(--bg-dark);
+      line-height: 1.25;
+      margin-bottom: 0.8rem;
+    }
+
+    .product-summary {
+      color: #475569;
+      font-size: 0.98rem;
+      line-height: 1.6;
+      margin-bottom: 1.3rem;
+    }
+
+    .product-buy-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .product-buy-price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #0b1320;
+      line-height: 1.1;
+      margin-bottom: 0.35rem;
+    }
+
+    .product-buy-sub {
+      font-size: 0.86rem;
+      color: #64748b;
+      margin-bottom: 1.1rem;
+    }
+
+    .btn-buy-whatsapp {
+      width: 100%;
+      background-color: var(--accent);
+      color: #052e16;
+      text-decoration: none;
+      padding: 1rem 1.5rem;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35);
+      transition: all 0.25s ease;
+    }
+
+    .btn-buy-whatsapp:hover {
+      background-color: #20ba59;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(37, 211, 102, 0.45);
+    }
+
+    .product-install-note {
+      font-size: 0.85rem;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .product-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .product-spec-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.6rem;
+      min-width: 0;
+    }
+
+    .product-spec-card h3 {
+      font-size: 1.15rem;
+      color: var(--bg-dark);
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .product-spec-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .product-spec-card li {
+      color: #475569;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      padding-left: 1.25rem;
+      position: relative;
+    }
+
+    .product-spec-card li::before {
+      content: "✓";
+      color: var(--primary);
+      font-weight: 800;
+      position: absolute;
+      left: 0;
+    }
+
+    .product-specs-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .product-specs-table tr:nth-child(odd) {
+      background: #f8fafc;
+    }
+
+    .product-specs-table th,
+    .product-specs-table td {
+      text-align: left;
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .product-specs-table th {
+      color: var(--bg-dark);
+      font-weight: 700;
+      width: 44%;
+    }
+
+    .product-specs-table td {
+      color: #475569;
+    }
+
     /* Adaptação Automática por Dispositivo (Tablet, Celular e Toque) */
     @media (max-width: 1024px) {
       header {
@@ -1110,6 +1441,26 @@
         padding: 1.6rem 4%;
         font-size: 0.85rem;
       }
+      .product-detail-box {
+        grid-template-columns: 1fr;
+        padding: 1.25rem;
+        gap: 1.4rem;
+      }
+      .product-gallery {
+        max-height: 300px;
+      }
+      .product-info h2 {
+        font-size: 1.38rem;
+      }
+      .product-buy-price {
+        font-size: 1.7rem;
+      }
+      .product-specs-grid {
+        grid-template-columns: 1fr;
+      }
+      .product-spec-card {
+        padding: 1.2rem;
+      }
     }
 
     @media (max-width: 480px) {
@@ -1134,11 +1485,13 @@
 
     /* Ajustes específicos quando o script detecta tela sensível ao toque */
     html.is-touch .card:hover,
+    html.is-touch .store-card:hover,
     html.is-touch .door-card:hover,
     html.is-touch .place-card:hover,
     html.is-touch .benefit-item:hover,
     html.is-touch .btn-whatsapp:hover,
-    html.is-touch .btn-whatsapp-pulse:hover {
+    html.is-touch .btn-whatsapp-pulse:hover,
+    html.is-touch .btn-buy-whatsapp:hover {
       transform: none;
     }
 
@@ -1160,7 +1513,7 @@
     <nav>
       <button class="nav-btn active" onclick="openPage('home', this)">Home</button>
       <button class="nav-btn" onclick="openPage('modelos', this)">Modelos</button>
-      <a href="https://lojadoaprimefechadurasint.lojavirtualnuvem.com.br" target="_blank" rel="noopener noreferrer" class="nav-btn">Loja</a>
+      <button class="nav-btn" onclick="openPage('loja', this)">Loja</button>
       <button class="nav-btn" onclick="openPage('empresa', this)">Sobre a Empresa</button>
       <button class="nav-btn" onclick="openPage('contato', this)">Contato</button>
     </nav>
@@ -1598,6 +1951,37 @@
       </div>
     </section>
 
+    <!-- PÁGINA 2B: LOJA DE FECHADURAS -->
+    <section id="loja" class="page-section">
+      <div class="container">
+        <div class="section-title">
+          <h3>Loja — Fechaduras Disponíveis</h3>
+          <p>Clique na fechadura desejada para ver todos os detalhes técnicos e finalizar a compra pelo WhatsApp</p>
+        </div>
+
+        <div id="storeGrid" class="store-grid"></div>
+
+        <div class="store-more-note">
+          <strong>Procura outro modelo específico?</strong> Trabalhamos sob encomenda com toda a linha Intelbras, Papaiz, Yale, Tuya Smart e Primebras.
+          <div style="margin-top: 1rem;">
+            <a href="https://wa.me/5534996613101?text=Olá!%20Estava%20na%20Loja%20da%20Prime%20Fechaduras%20Inteligente%20e%20gostaria%20de%20consultar%20outros%20modelos%20disponíveis." target="_blank" class="btn-whatsapp">
+              <span>💬</span> Consultar Outros Modelos no WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PÁGINA INDIVIDUAL DA FECHADURA -->
+    <section id="produto-detalhe" class="page-section">
+      <div class="container">
+        <button class="product-back-btn" onclick="openPage('loja', document.querySelectorAll('.nav-btn')[2])">
+          ← Voltar para a Loja
+        </button>
+        <div id="productDetailContent"></div>
+      </div>
+    </section>
+
     <!-- PÁGINA 3: SOBRE A EMPRESA -->
     <section id="empresa" class="page-section">
       <div class="container">
@@ -1656,7 +2040,91 @@
   </div>
 
   <script>
-    function openPage(pageId, clickedBtn) {
+    const WHATSAPP_NUMERO = '5534996613101';
+
+    // Catálogo de fechaduras disponíveis na Loja (cada item gera seu card e sua própria página)
+    const CATALOGO_LOJA = [
+      {
+        id: 'intelbras-ifr-7000',
+        marca: 'Intelbras • Linha Izy Smart',
+        categoria: 'Embutir • Biometria • App',
+        nome: 'Fechadura Digital de Embutir c/ Maçaneta Intelbras IFR 7000 + Brinde',
+        preco: 'R$ 959,99',
+        pagamento: 'Cartão de crédito, débito ou PIX',
+        imagem: 'produto-ifr7000.webp',
+        resumo: 'A Fechadura Digital Intelbras IFR 7000 é uma fechadura inteligente da linha Izy Smart, desenvolvida para proporcionar controle de acesso por diferentes métodos de identificação. Possui leitor biométrico capacitivo integrado à maçaneta, teclado touch screen iluminado e conectividade com o aplicativo Izy Smart por meio de um hub de automação compatível.',
+        recursos: [
+          'Leitor biométrico capacitivo na maçaneta (até 100 digitais)',
+          'Teclado touch screen iluminado de 12 teclas',
+          '8 senhas de usuário + 1 senha de administrador',
+          'Cadastro de até 100 tags RFID (13,56 MHz MIFARE)',
+          'Abertura remota pelo aplicativo Izy Smart (mediante hub compatível, vendido separadamente)',
+          'Maçaneta reversível com travamento automático após o fechamento',
+          'Função Não Perturbe e alarme após 5 tentativas malsucedidas',
+          'Aviso sonoro e visual de bateria fraca',
+          'Abertura de emergência por chave mecânica ou bateria externa 9 V'
+        ],
+        compatibilidade: [
+          'Fechadura digital de embutir (mecanismo padrão ABNT 14913)',
+          'Compatível com portas de 30 mm a 60 mm de espessura',
+          'Ferro da maçaneta ajustado de fábrica para 30–45 mm, com ajuste para 46–60 mm',
+          'Instalação em ambientes internos, protegidos de chuva, umidade e sol direto',
+          'Altura de instalação recomendada: mínimo de 90 cm em relação ao piso',
+          'Resistência ao impacto de 300 kgf (alumínio, zinco e ABS)'
+        ],
+        especificacoes: [
+          ['Marca / Modelo', 'Intelbras IFR 7000 (Linha Izy Smart)'],
+          ['Tipo', 'Fechadura digital de embutir'],
+          ['Métodos de acesso', 'Biometria, senha, tag RFID, chave mecânica e app (via hub)'],
+          ['Capacidade', '100 digitais • 100 tags • 8 senhas + 1 admin'],
+          ['Alimentação', '6 Vdc (4 pilhas alcalinas AA inclusas)'],
+          ['Autonomia média', '10 meses (10 acessos diários)'],
+          ['Espessura da porta', '30 a 60 mm'],
+          ['Dimensões externas', '50 × 270 × 65,5 mm (L × A × P)'],
+          ['Dimensões internas', '50 × 270 × 80,5 mm (L × A × P)'],
+          ['Garantia', '2 anos pelo fabricante']
+        ],
+        embalagem: [
+          '1 Fechadura Digital Intelbras IFR 7000',
+          '4 pilhas alcalinas AA e 2 chaves mecânicas',
+          '3 tags adesivas de proximidade + 3 chaveiros de proximidade',
+          '1 gabarito de instalação, kit de fixação, manual de instalação e manual do usuário'
+        ]
+      }
+    ];
+
+    function buildWhatsAppBuyLink(produto) {
+      const msg = `Olá! Estava na Loja do site da Prime Fechaduras Inteligente e quero comprar a ${produto.nome} (${produto.preco}).`;
+      return `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function renderStore() {
+      const grid = document.getElementById('storeGrid');
+      if (!grid) return;
+
+      grid.innerHTML = CATALOGO_LOJA.map(produto => `
+        <article class="store-card" onclick="openProductPage('${produto.id}')">
+          <div class="store-img-wrapper">
+            <img src="${produto.imagem}" alt="${produto.nome}" />
+          </div>
+          <span class="store-badge">${produto.categoria}</span>
+          <h4>${produto.nome}</h4>
+          <p class="store-card-desc">${produto.resumo.slice(0, 125)}...</p>
+          <div class="store-price-row">
+            <span class="store-price">${produto.preco}</span>
+            <span class="store-payment-note">${produto.pagamento}</span>
+          </div>
+          <button type="button" class="btn-store-view" onclick="event.stopPropagation(); openProductPage('${produto.id}')">
+            Ver Detalhes e Comprar
+          </button>
+        </article>
+      `).join('');
+    }
+
+    function openPage(pageId, clickedBtn, updateHash = true) {
+      const targetSection = document.getElementById(pageId);
+      if (!targetSection) return;
+
       // Esconde todas as páginas
       const pages = document.querySelectorAll('.page-section');
       pages.forEach(page => page.classList.remove('active'));
@@ -1665,14 +2133,123 @@
       const buttons = document.querySelectorAll('.nav-btn');
       buttons.forEach(btn => btn.classList.remove('active'));
 
-      // Mostra a página escolhida e destaca o botão
-      document.getElementById(pageId).classList.add('active');
+      // Mostra a página escolhida e destaca o botão correspondente
+      targetSection.classList.add('active');
       if (clickedBtn) {
         clickedBtn.classList.add('active');
+      } else {
+        const fallbackBtn = document.querySelector(`.nav-btn[onclick*="'${pageId}'"]`);
+        if (fallbackBtn) fallbackBtn.classList.add('active');
+      }
+
+      if (updateHash && window.location.hash !== '#' + pageId) {
+        history.pushState(null, '', '#' + pageId);
       }
 
       // Rola para o topo suavemente
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openProductPage(productId, updateHash = true) {
+      const produto = CATALOGO_LOJA.find(item => item.id === productId);
+      if (!produto) {
+        openPage('loja', document.querySelectorAll('.nav-btn')[2], updateHash);
+        return;
+      }
+
+      const container = document.getElementById('productDetailContent');
+      const buyLink = buildWhatsAppBuyLink(produto);
+
+      container.innerHTML = `
+        <div class="product-detail-box">
+          <div class="product-gallery">
+            <img src="${produto.imagem}" alt="${produto.nome}" />
+          </div>
+
+          <div class="product-info">
+            <span class="store-badge">${produto.marca}</span>
+            <h2>${produto.nome}</h2>
+            <p class="product-summary">${produto.resumo}</p>
+
+            <div class="product-buy-box">
+              <div class="product-buy-price">${produto.preco}</div>
+              <div class="product-buy-sub">${produto.pagamento}</div>
+              <a href="${buyLink}" target="_blank" rel="noopener noreferrer" class="btn-buy-whatsapp">
+                <span>📲</span> Comprar pelo WhatsApp
+              </a>
+            </div>
+
+            <div class="product-install-note">
+              <span>🛠️</span>
+              <span>Consulte também pelo WhatsApp o valor da instalação profissional na sua porta.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-specs-grid">
+          <div class="product-spec-card">
+            <h3>Principais Recursos e Funcionalidades</h3>
+            <ul>
+              ${produto.recursos.map(item => `<li>${item}</li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="product-spec-card">
+            <h3>Compatibilidade e Instalação</h3>
+            <ul>
+              ${produto.compatibilidade.map(item => `<li>${item}</li>`).join('')}
+            </ul>
+            <h3 style="margin-top: 1.5rem;">Conteúdo da Embalagem</h3>
+            <ul>
+              ${produto.embalagem.map(item => `<li>${item}</li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="product-spec-card" style="grid-column: 1 / -1;">
+            <h3>Especificações Técnicas</h3>
+            <table class="product-specs-table">
+              <tbody>
+                ${produto.especificacoes.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      // Exibe a página individual da fechadura mantendo a aba Loja destacada
+      const pages = document.querySelectorAll('.page-section');
+      pages.forEach(page => page.classList.remove('active'));
+      document.getElementById('produto-detalhe').classList.add('active');
+
+      const buttons = document.querySelectorAll('.nav-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      if (buttons[2]) buttons[2].classList.add('active');
+
+      const targetHash = '#produto=' + produto.id;
+      if (updateHash && window.location.hash !== targetHash) {
+        history.pushState(null, '', targetHash);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function syncRouteFromHash() {
+      const hash = window.location.hash || '';
+      if (hash.startsWith('#produto=')) {
+        const id = decodeURIComponent(hash.slice('#produto='.length));
+        openProductPage(id, false);
+        return;
+      }
+      const pageId = hash.replace('#', '');
+      if (['home', 'modelos', 'loja', 'empresa', 'contato'].includes(pageId)) {
+        openPage(pageId, null, false);
+      }
+    }
+
+    renderStore();
+    window.addEventListener('hashchange', syncRouteFromHash);
+    if (window.location.hash) {
+      syncRouteFromHash();
     }
 
     // Controle de Modais (Termos e Privacidade)
