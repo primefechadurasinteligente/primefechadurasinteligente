@@ -1,0 +1,5 @@
+# Redireciona o domínio .com (com e sem www) para o domínio principal .com.br
+http://primefechadurasinteligente.com/*       https://primefechadurasinteligente.com.br/:splat  301!
+https://primefechadurasinteligente.com/*      https://primefechadurasinteligente.com.br/:splat  301!
+http://www.primefechadurasinteligente.com/*   https://primefechadurasinteligente.com.br/:splat  301!
+https://www.primefechadurasinteligente.com/*  https://primefechadurasinteligente.com.br/:splat  301!
