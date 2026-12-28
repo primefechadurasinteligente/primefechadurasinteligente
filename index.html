@@ -1140,143 +1140,154 @@
     .store-filters-box {
       background: #ffffff;
       border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 1.35rem 1.5rem;
+      border-radius: 16px;
+      padding: 1.25rem 1.5rem;
       margin-bottom: 1.8rem;
-      box-shadow: 0 4px 16px rgba(11, 19, 32, 0.04);
+      box-shadow: 0 6px 24px rgba(11, 19, 32, 0.05);
     }
 
-    .filter-top-bar {
+    .filter-toolbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.85rem;
-      margin-bottom: 1.15rem;
+      gap: 0.75rem;
       padding-bottom: 1rem;
       border-bottom: 1px solid #f1f5f9;
     }
 
     .filter-search-wrap {
-      flex: 1 1 260px;
+      flex: 1 1 280px;
       position: relative;
+      display: flex;
+      align-items: center;
     }
 
     .filter-search-wrap input {
       width: 100%;
-      padding: 0.7rem 1rem 0.7rem 2.4rem;
+      padding: 0.68rem 2.3rem 0.68rem 2.5rem;
       border: 1px solid #cbd5e1;
-      border-radius: 9px;
-      font-size: 0.94rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
       color: var(--bg-dark);
       background: #f8fafc;
       outline: none;
-      transition: border-color 0.2s ease, background 0.2s ease;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
 
     .filter-search-wrap input:focus {
       border-color: var(--primary);
       background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(29, 112, 184, 0.12);
     }
 
     .filter-search-icon {
       position: absolute;
-      left: 0.8rem;
+      left: 0.85rem;
       top: 50%;
       transform: translateY(-50%);
-      font-size: 0.95rem;
+      color: #64748b;
       pointer-events: none;
-      opacity: 0.65;
+      display: inline-flex;
+      align-items: center;
     }
 
-    .filter-meta-actions {
+    .filter-search-clear {
+      position: absolute;
+      right: 0.6rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: #e2e8f0;
+      color: #475569;
+      font-size: 0.8rem;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .filter-search-clear.visible {
+      display: inline-flex;
+    }
+
+    .filter-search-clear:hover {
+      background: #cbd5e1;
+      color: var(--bg-dark);
+    }
+
+    .filter-toolbar-controls {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.6rem;
       flex-wrap: wrap;
     }
 
-    .filter-count {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: #475569;
-      background: #f1f5f9;
-      padding: 0.45rem 0.85rem;
-      border-radius: 999px;
+    .filter-sort-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0.38rem 0.7rem;
     }
 
-    .filter-clear-btn {
+    .filter-sort-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #64748b;
+      white-space: nowrap;
+    }
+
+    .filter-sort-select {
+      border: none;
       background: transparent;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--bg-dark);
+      cursor: pointer;
+      outline: none;
+      padding-right: 0.25rem;
+    }
+
+    .filter-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: #f8fafc;
       border: 1px solid #cbd5e1;
-      color: #475569;
-      padding: 0.45rem 0.85rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
+      color: var(--bg-dark);
+      padding: 0.56rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s ease;
-      display: none;
     }
 
-    .filter-clear-btn.visible {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-    }
-
-    .filter-clear-btn:hover {
+    .filter-toggle-btn:hover {
       border-color: var(--primary);
       color: var(--primary);
       background: #f0f9ff;
     }
 
-    .filter-groups {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .filter-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      border-bottom: 1px solid #e2e8f0;
-      padding-bottom: 0.85rem;
-      margin-bottom: 0.95rem;
-    }
-
-    .filter-tab-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      color: #475569;
-      padding: 0.5rem 0.95rem;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .filter-tab-btn:hover {
-      border-color: #38bdf8;
-      color: var(--primary);
-      background: #f0f9ff;
-    }
-
-    .filter-tab-btn.active {
+    .filter-toggle-btn.is-open {
       background: var(--bg-dark);
       border-color: var(--bg-dark);
       color: #ffffff;
     }
 
-    .filter-tab-badge {
+    .filter-toggle-badge {
       display: none;
       align-items: center;
       justify-content: center;
-      min-width: 18px;
-      height: 18px;
+      min-width: 19px;
+      height: 19px;
       padding: 0 5px;
       border-radius: 999px;
       background: var(--primary);
@@ -1286,49 +1297,79 @@
       line-height: 1;
     }
 
-    .filter-tab-btn.active .filter-tab-badge {
+    .filter-toggle-btn.is-open .filter-toggle-badge {
       background: #38bdf8;
       color: #0b1320;
     }
 
-    .filter-tab-badge.visible {
+    .filter-toggle-badge.visible {
       display: inline-flex;
     }
 
-    .filter-tab-panel {
+    .filter-body {
+      padding-top: 1.1rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem 1.5rem;
+    }
+
+    .filter-body.collapsed {
       display: none;
     }
 
-    .filter-tab-panel.active {
-      display: block;
+    .filter-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .filter-section--full {
+      grid-column: 1 / -1;
+      padding-top: 0.85rem;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .filter-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
     }
 
     .filter-group-label {
-      display: block;
-      font-size: 0.8rem;
+      display: inline-block;
+      font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       color: #64748b;
-      margin-bottom: 0.55rem;
+    }
+
+    .filter-group-hint {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      font-weight: 500;
     }
 
     .filter-chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 0.45rem;
     }
 
     .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
       background: #f8fafc;
-      border: 1px solid #cbd5e1;
+      border: 1px solid #e2e8f0;
       color: #334155;
-      padding: 0.45rem 0.9rem;
-      border-radius: 999px;
-      font-size: 0.86rem;
+      padding: 0.42rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
     }
 
     .filter-chip:hover {
@@ -1341,7 +1382,117 @@
       background: var(--primary);
       border-color: var(--primary);
       color: #ffffff;
-      box-shadow: 0 2px 8px rgba(29, 112, 184, 0.25);
+      box-shadow: 0 2px 8px rgba(29, 112, 184, 0.22);
+    }
+
+    .filter-chip--multi .chip-check {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      border: 1.5px solid #94a3b8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      line-height: 1;
+      transition: all 0.15s ease;
+      background: #ffffff;
+      color: transparent;
+    }
+
+    .filter-chip--multi.active .chip-check {
+      border-color: #ffffff;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    .filter-footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .filter-active-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      flex: 1 1 auto;
+    }
+
+    .filter-active-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #64748b;
+      margin-right: 0.15rem;
+    }
+
+    .filter-active-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-active-pill:hover {
+      background: #dbeafe;
+      border-color: #93c5fd;
+    }
+
+    .filter-meta-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-left: auto;
+    }
+
+    .filter-count {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #475569;
+      background: #f1f5f9;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .filter-clear-btn {
+      background: transparent;
+      border: 1px solid #cbd5e1;
+      color: #475569;
+      padding: 0.38rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: none;
+      white-space: nowrap;
+    }
+
+    .filter-clear-btn.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .filter-clear-btn:hover {
+      border-color: #ef4444;
+      color: #dc2626;
+      background: #fef2f2;
     }
 
     .store-empty-state {
@@ -1367,10 +1518,26 @@
 
     @media (max-width: 768px) {
       .store-filters-box {
-        padding: 1.1rem;
+        padding: 1rem;
       }
-      .filter-selects-row {
+      .filter-body {
         grid-template-columns: 1fr;
+        gap: 0.9rem;
+      }
+      .filter-toolbar-controls {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .filter-sort-wrap {
+        flex: 1 1 auto;
+      }
+      .filter-footer-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .filter-meta-actions {
+        margin-left: 0;
+        justify-content: space-between;
       }
     }
 
@@ -2209,86 +2376,121 @@
         </div>
 
         <div class="store-filters-box" id="storeFiltersBox">
-          <div class="filter-top-bar">
+          <div class="filter-toolbar">
             <div class="filter-search-wrap">
-              <span class="filter-search-icon">🔍</span>
-              <input type="text" id="storeSearchInput" placeholder="Buscar por modelo, marca ou recurso (ex: MFR 2030, facial, Wi-Fi...)" oninput="setStoreSearch(this.value)" />
+              <span class="filter-search-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </span>
+              <input type="text" id="storeSearchInput" placeholder="Buscar por modelo, marca ou recurso (ex: MFR 2030, facial, Wi-Fi...)" oninput="setStoreSearch(this.value)" aria-label="Buscar fechaduras" />
+              <button type="button" id="storeSearchClearBtn" class="filter-search-clear" onclick="clearStoreSearch()" aria-label="Limpar busca" title="Limpar busca">✕</button>
             </div>
-            <div class="filter-meta-actions">
-              <span id="storeFilterCount" class="filter-count">13 fechaduras</span>
-              <button type="button" id="storeClearBtn" class="filter-clear-btn" onclick="clearStoreFilters()">
-                ✕ Limpar filtros
+
+            <div class="filter-toolbar-controls">
+              <label class="filter-sort-wrap" for="storeSortSelect">
+                <span class="filter-sort-label">Ordenar:</span>
+                <select id="storeSortSelect" class="filter-sort-select" onchange="setStoreSort(this.value)">
+                  <option value="padrao">Recomendados</option>
+                  <option value="nome-asc">Nome (A–Z)</option>
+                  <option value="nome-desc">Nome (Z–A)</option>
+                  <option value="marca">Marca</option>
+                </select>
+              </label>
+
+              <button type="button" id="storeFilterToggleBtn" class="filter-toggle-btn is-open" onclick="toggleFiltersPanel()" aria-expanded="true" aria-controls="storeFilterBody">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                </svg>
+                <span>Filtros</span>
+                <span id="storeFilterActiveBadge" class="filter-toggle-badge">0</span>
               </button>
             </div>
           </div>
 
-          <div class="filter-tabs" role="tablist">
-            <button type="button" class="filter-tab-btn active" data-tab="instalacao" onclick="selectFilterTab('instalacao', this)">
-              Instalação <span class="filter-tab-badge" id="badge-instalacao">1</span>
-            </button>
-            <button type="button" class="filter-tab-btn" data-tab="abertura" onclick="selectFilterTab('abertura', this)">
-              Formas de Abertura <span class="filter-tab-badge" id="badge-abertura">0</span>
-            </button>
-            <button type="button" class="filter-tab-btn" data-tab="conectividade" onclick="selectFilterTab('conectividade', this)">
-              Conectividade <span class="filter-tab-badge" id="badge-conectividade">1</span>
-            </button>
-            <button type="button" class="filter-tab-btn" data-tab="marca" onclick="selectFilterTab('marca', this)">
-              Marca <span class="filter-tab-badge" id="badge-marca">1</span>
-            </button>
-            <button type="button" class="filter-tab-btn" data-tab="alimentacao" onclick="selectFilterTab('alimentacao', this)">
-              Alimentação <span class="filter-tab-badge" id="badge-alimentacao">1</span>
-            </button>
-          </div>
-
-          <div class="filter-tab-panels">
-            <div class="filter-tab-panel active" id="panel-instalacao">
-              <span class="filter-group-label">Tipo de Instalação na Porta</span>
+          <div id="storeFilterBody" class="filter-body">
+            <div class="filter-section">
+              <div class="filter-section-header">
+                <span class="filter-group-label">Tipo de Instalação</span>
+              </div>
               <div class="filter-chips" id="filterInstalacaoChips">
                 <button type="button" class="filter-chip active" data-value="todas" onclick="setSingleFilter('instalacao', 'todas', this, 'filterInstalacaoChips')">Todas</button>
                 <button type="button" class="filter-chip" data-value="sobrepor" onclick="setSingleFilter('instalacao', 'sobrepor', this, 'filterInstalacaoChips')">Sobrepor</button>
-                <button type="button" class="filter-chip" data-value="embutir-com-macaneta" onclick="setSingleFilter('instalacao', 'embutir-com-macaneta', this, 'filterInstalacaoChips')">Embutir (c/ Maçaneta)</button>
-                <button type="button" class="filter-chip" data-value="embutir-sem-macaneta" onclick="setSingleFilter('instalacao', 'embutir-sem-macaneta', this, 'filterInstalacaoChips')">Embutir (s/ Maçaneta / Puxador)</button>
+                <button type="button" class="filter-chip" data-value="embutir-com-macaneta" onclick="setSingleFilter('instalacao', 'embutir-com-macaneta', this, 'filterInstalacaoChips')">Embutir c/ Maçaneta</button>
+                <button type="button" class="filter-chip" data-value="embutir-sem-macaneta" onclick="setSingleFilter('instalacao', 'embutir-sem-macaneta', this, 'filterInstalacaoChips')">Embutir s/ Maçaneta</button>
               </div>
             </div>
 
-            <div class="filter-tab-panel" id="panel-abertura">
-              <span class="filter-group-label">Formas de Abertura (pode marcar mais de uma)</span>
-              <div class="filter-chips" id="filterAberturaChips">
-                <button type="button" class="filter-chip" data-value="biometria" onclick="toggleAberturaFilter('biometria', this)">Biometria (Digital)</button>
-                <button type="button" class="filter-chip" data-value="facial" onclick="toggleAberturaFilter('facial', this)">Reconhecimento Facial</button>
-                <button type="button" class="filter-chip" data-value="palma" onclick="toggleAberturaFilter('palma', this)">Palma da Mão</button>
-                <button type="button" class="filter-chip" data-value="tag" onclick="toggleAberturaFilter('tag', this)">Tag / Cartão RFID</button>
-                <button type="button" class="filter-chip" data-value="chave" onclick="toggleAberturaFilter('chave', this)">Chave Mecânica</button>
-                <button type="button" class="filter-chip" data-value="app" onclick="toggleAberturaFilter('app', this)">Aplicativo (Celular)</button>
+            <div class="filter-section">
+              <div class="filter-section-header">
+                <span class="filter-group-label">Marca</span>
               </div>
-            </div>
-
-            <div class="filter-tab-panel" id="panel-conectividade">
-              <span class="filter-group-label">Conectividade e Aplicativo</span>
-              <div class="filter-chips" id="filterConectividadeChips">
-                <button type="button" class="filter-chip active" data-value="todas" onclick="setSingleFilter('conectividade', 'todas', this, 'filterConectividadeChips')">Todas</button>
-                <button type="button" class="filter-chip" data-value="wifi-integrado" onclick="setSingleFilter('conectividade', 'wifi-integrado', this, 'filterConectividadeChips')">Wi-Fi Integrado (sem Hub)</button>
-                <button type="button" class="filter-chip" data-value="app-hub" onclick="setSingleFilter('conectividade', 'app-hub', this, 'filterConectividadeChips')">App via Hub (Mibo / Izy)</button>
-                <button type="button" class="filter-chip" data-value="local" onclick="setSingleFilter('conectividade', 'local', this, 'filterConectividadeChips')">Uso Local (sem App)</button>
-              </div>
-            </div>
-
-            <div class="filter-tab-panel" id="panel-marca">
-              <span class="filter-group-label">Fabricante</span>
               <div class="filter-chips" id="filterMarcaChips">
-                <button type="button" class="filter-chip active" data-value="todas" onclick="setSingleFilter('marca', 'todas', this, 'filterMarcaChips')">Todas as marcas</button>
+                <button type="button" class="filter-chip active" data-value="todas" onclick="setSingleFilter('marca', 'todas', this, 'filterMarcaChips')">Todas</button>
                 <button type="button" class="filter-chip" data-value="intelbras" onclick="setSingleFilter('marca', 'intelbras', this, 'filterMarcaChips')">Intelbras</button>
                 <button type="button" class="filter-chip" data-value="papaiz" onclick="setSingleFilter('marca', 'papaiz', this, 'filterMarcaChips')">Papaiz</button>
               </div>
             </div>
 
-            <div class="filter-tab-panel" id="panel-alimentacao">
-              <span class="filter-group-label">Tipo de Alimentação</span>
+            <div class="filter-section">
+              <div class="filter-section-header">
+                <span class="filter-group-label">Conectividade</span>
+              </div>
+              <div class="filter-chips" id="filterConectividadeChips">
+                <button type="button" class="filter-chip active" data-value="todas" onclick="setSingleFilter('conectividade', 'todas', this, 'filterConectividadeChips')">Todas</button>
+                <button type="button" class="filter-chip" data-value="wifi-integrado" onclick="setSingleFilter('conectividade', 'wifi-integrado', this, 'filterConectividadeChips')">Wi-Fi Integrado</button>
+                <button type="button" class="filter-chip" data-value="app-hub" onclick="setSingleFilter('conectividade', 'app-hub', this, 'filterConectividadeChips')">App via Hub</button>
+                <button type="button" class="filter-chip" data-value="local" onclick="setSingleFilter('conectividade', 'local', this, 'filterConectividadeChips')">Uso Local</button>
+              </div>
+            </div>
+
+            <div class="filter-section">
+              <div class="filter-section-header">
+                <span class="filter-group-label">Alimentação</span>
+              </div>
               <div class="filter-chips" id="filterAlimentacaoChips">
                 <button type="button" class="filter-chip active" data-value="todas" onclick="setSingleFilter('alimentacao', 'todas', this, 'filterAlimentacaoChips')">Todas</button>
                 <button type="button" class="filter-chip" data-value="pilhas" onclick="setSingleFilter('alimentacao', 'pilhas', this, 'filterAlimentacaoChips')">4 Pilhas AA</button>
                 <button type="button" class="filter-chip" data-value="recarregavel" onclick="setSingleFilter('alimentacao', 'recarregavel', this, 'filterAlimentacaoChips')">Bateria Recarregável</button>
               </div>
+            </div>
+
+            <div class="filter-section filter-section--full">
+              <div class="filter-section-header">
+                <span class="filter-group-label">Formas de Abertura</span>
+                <span class="filter-group-hint">Selecione uma ou mais opções</span>
+              </div>
+              <div class="filter-chips" id="filterAberturaChips">
+                <button type="button" class="filter-chip filter-chip--multi" data-value="biometria" onclick="toggleAberturaFilter('biometria', this)" aria-pressed="false">
+                  <span class="chip-check" aria-hidden="true">✓</span> Biometria (Digital)
+                </button>
+                <button type="button" class="filter-chip filter-chip--multi" data-value="facial" onclick="toggleAberturaFilter('facial', this)" aria-pressed="false">
+                  <span class="chip-check" aria-hidden="true">✓</span> Reconhecimento Facial
+                </button>
+                <button type="button" class="filter-chip filter-chip--multi" data-value="palma" onclick="toggleAberturaFilter('palma', this)" aria-pressed="false">
+                  <span class="chip-check" aria-hidden="true">✓</span> Palma da Mão
+                </button>
+                <button type="button" class="filter-chip filter-chip--multi" data-value="tag" onclick="toggleAberturaFilter('tag', this)" aria-pressed="false">
+                  <span class="chip-check" aria-hidden="true">✓</span> Tag / Cartão RFID
+                </button>
+                <button type="button" class="filter-chip filter-chip--multi" data-value="chave" onclick="toggleAberturaFilter('chave', this)" aria-pressed="false">
+                  <span class="chip-check" aria-hidden="true">✓</span> Chave Mecânica
+                </button>
+                <button type="button" class="filter-chip filter-chip--multi" data-value="app" onclick="toggleAberturaFilter('app', this)" aria-pressed="false">
+                  <span class="chip-check" aria-hidden="true">✓</span> Aplicativo (Celular)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-footer-bar">
+            <div id="storeActiveFilters" class="filter-active-tags" aria-live="polite"></div>
+            <div class="filter-meta-actions">
+              <span id="storeFilterCount" class="filter-count">13 fechaduras</span>
+              <button type="button" id="storeClearBtn" class="filter-clear-btn" onclick="clearStoreFilters()">
+                ✕ Limpar tudo
+              </button>
             </div>
           </div>
         </div>
@@ -2945,7 +3147,53 @@
       aberturas: new Set(),
       conectividade: 'todas',
       marca: 'todas',
-      alimentacao: 'todas'
+      alimentacao: 'todas',
+      ordenacao: 'padrao'
+    };
+
+    const FILTER_LABELS = {
+      instalacao: {
+        label: 'Instalação',
+        container: 'filterInstalacaoChips',
+        values: {
+          sobrepor: 'Sobrepor',
+          'embutir-com-macaneta': 'Embutir c/ Maçaneta',
+          'embutir-sem-macaneta': 'Embutir s/ Maçaneta'
+        }
+      },
+      marca: {
+        label: 'Marca',
+        container: 'filterMarcaChips',
+        values: {
+          intelbras: 'Intelbras',
+          papaiz: 'Papaiz'
+        }
+      },
+      conectividade: {
+        label: 'Conectividade',
+        container: 'filterConectividadeChips',
+        values: {
+          'wifi-integrado': 'Wi-Fi Integrado',
+          'app-hub': 'App via Hub',
+          local: 'Uso Local'
+        }
+      },
+      alimentacao: {
+        label: 'Alimentação',
+        container: 'filterAlimentacaoChips',
+        values: {
+          pilhas: '4 Pilhas AA',
+          recarregavel: 'Bateria Recarregável'
+        }
+      },
+      aberturas: {
+        biometria: 'Biometria',
+        facial: 'Facial',
+        palma: 'Palma da Mão',
+        tag: 'Tag RFID',
+        chave: 'Chave Mecânica',
+        app: 'Aplicativo'
+      }
     };
 
     function getProdutoMeta(produto) {
@@ -3002,16 +3250,41 @@
       return { texto, instalacao, aberturas, conectividade, marca, alimentacao };
     }
 
-    function selectFilterTab(tabName, btn) {
-      document.querySelectorAll('.filter-tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.filter-tab-panel').forEach(p => p.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      const panel = document.getElementById('panel-' + tabName);
-      if (panel) panel.classList.add('active');
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function toggleFiltersPanel(forceState) {
+      const body = document.getElementById('storeFilterBody');
+      const btn = document.getElementById('storeFilterToggleBtn');
+      if (!body || !btn) return;
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : body.classList.contains('collapsed');
+      body.classList.toggle('collapsed', !shouldOpen);
+      btn.classList.toggle('is-open', shouldOpen);
+      btn.setAttribute('aria-expanded', String(shouldOpen));
     }
 
     function setStoreSearch(value) {
       STORE_FILTERS.busca = value.trim().toLowerCase();
+      renderStore();
+    }
+
+    function clearStoreSearch() {
+      STORE_FILTERS.busca = '';
+      const searchInput = document.getElementById('storeSearchInput');
+      if (searchInput) {
+        searchInput.value = '';
+        searchInput.focus();
+      }
+      renderStore();
+    }
+
+    function setStoreSort(value) {
+      STORE_FILTERS.ordenacao = value;
       renderStore();
     }
 
@@ -3023,30 +3296,114 @@
     }
 
     function toggleAberturaFilter(value, btn) {
-      if (STORE_FILTERS.aberturas.has(value)) {
-        STORE_FILTERS.aberturas.delete(value);
-        if (btn) btn.classList.remove('active');
-      } else {
+      const active = !STORE_FILTERS.aberturas.has(value);
+      if (active) {
         STORE_FILTERS.aberturas.add(value);
-        if (btn) btn.classList.add('active');
+      } else {
+        STORE_FILTERS.aberturas.delete(value);
+      }
+      if (btn) {
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
       }
       renderStore();
     }
 
-    function updateFilterTabBadges() {
-      const badges = {
-        instalacao: STORE_FILTERS.instalacao !== 'todas' ? 1 : 0,
-        abertura: STORE_FILTERS.aberturas.size,
-        conectividade: STORE_FILTERS.conectividade !== 'todas' ? 1 : 0,
-        marca: STORE_FILTERS.marca !== 'todas' ? 1 : 0,
-        alimentacao: STORE_FILTERS.alimentacao !== 'todas' ? 1 : 0
-      };
-      Object.entries(badges).forEach(([key, count]) => {
-        const el = document.getElementById('badge-' + key);
-        if (!el) return;
-        el.textContent = count;
-        el.classList.toggle('visible', count > 0);
+    function removeActiveFilter(type, value) {
+      if (type === 'busca') {
+        clearStoreSearch();
+        return;
+      }
+      if (type === 'abertura') {
+        STORE_FILTERS.aberturas.delete(value);
+        const chip = document.querySelector(`#filterAberturaChips .filter-chip[data-value="${value}"]`);
+        if (chip) {
+          chip.classList.remove('active');
+          chip.setAttribute('aria-pressed', 'false');
+        }
+        renderStore();
+        return;
+      }
+      const cfg = FILTER_LABELS[type];
+      if (!cfg) return;
+      STORE_FILTERS[type] = 'todas';
+      document.querySelectorAll(`#${cfg.container} .filter-chip`).forEach(c => {
+        c.classList.toggle('active', c.dataset.value === 'todas');
       });
+      renderStore();
+    }
+
+    function updateFilterUI(filteredCount) {
+      const searchClearBtn = document.getElementById('storeSearchClearBtn');
+      if (searchClearBtn) {
+        searchClearBtn.classList.toggle('visible', Boolean(STORE_FILTERS.busca));
+      }
+
+      const activePills = [];
+      if (STORE_FILTERS.busca) {
+        activePills.push({
+          type: 'busca',
+          value: '',
+          text: `Busca: "${escapeHtml(STORE_FILTERS.busca)}"`
+        });
+      }
+      ['instalacao', 'marca', 'conectividade', 'alimentacao'].forEach(key => {
+        const val = STORE_FILTERS[key];
+        if (val !== 'todas') {
+          const cfg = FILTER_LABELS[key];
+          activePills.push({
+            type: key,
+            value: val,
+            text: `${cfg.label}: ${cfg.values[val] || val}`
+          });
+        }
+      });
+      STORE_FILTERS.aberturas.forEach(ab => {
+        activePills.push({
+          type: 'abertura',
+          value: ab,
+          text: `Abertura: ${FILTER_LABELS.aberturas[ab] || ab}`
+        });
+      });
+
+      const badge = document.getElementById('storeFilterActiveBadge');
+      if (badge) {
+        const filterCountOnly = activePills.filter(p => p.type !== 'busca').length;
+        badge.textContent = filterCountOnly;
+        badge.classList.toggle('visible', filterCountOnly > 0);
+      }
+
+      const activeContainer = document.getElementById('storeActiveFilters');
+      if (activeContainer) {
+        if (activePills.length === 0) {
+          activeContainer.innerHTML = '<span class="filter-active-label">Mostrando todo o catálogo</span>';
+        } else {
+          activeContainer.innerHTML = '<span class="filter-active-label">Filtros ativos:</span>' +
+            activePills.map(p => `
+              <button type="button" class="filter-active-pill" onclick="removeActiveFilter('${p.type}', '${p.value}')" title="Remover filtro">
+                <span>${p.text}</span>
+                <span aria-hidden="true">✕</span>
+              </button>
+            `).join('');
+        }
+      }
+
+      const countEl = document.getElementById('storeFilterCount');
+      if (countEl) {
+        const total = CATALOGO_LOJA.length;
+        if (activePills.length === 0) {
+          countEl.textContent = `${total} fechaduras disponíveis`;
+        } else {
+          countEl.textContent = filteredCount === 1
+            ? `1 de ${total} fechaduras`
+            : `${filteredCount} de ${total} fechaduras`;
+        }
+      }
+
+      const clearBtn = document.getElementById('storeClearBtn');
+      if (clearBtn) {
+        clearBtn.classList.toggle('visible', activePills.length > 0);
+      }
     }
 
     function clearStoreFilters() {
@@ -3056,15 +3413,22 @@
       STORE_FILTERS.conectividade = 'todas';
       STORE_FILTERS.marca = 'todas';
       STORE_FILTERS.alimentacao = 'todas';
+      STORE_FILTERS.ordenacao = 'padrao';
 
       const searchInput = document.getElementById('storeSearchInput');
       if (searchInput) searchInput.value = '';
+      const sortSelect = document.getElementById('storeSortSelect');
+      if (sortSelect) sortSelect.value = 'padrao';
+
       ['filterInstalacaoChips', 'filterConectividadeChips', 'filterMarcaChips', 'filterAlimentacaoChips'].forEach(id => {
         document.querySelectorAll(`#${id} .filter-chip`).forEach(c => {
           c.classList.toggle('active', c.dataset.value === 'todas');
         });
       });
-      document.querySelectorAll('#filterAberturaChips .filter-chip').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('#filterAberturaChips .filter-chip').forEach(c => {
+        c.classList.remove('active');
+        c.setAttribute('aria-pressed', 'false');
+      });
 
       renderStore();
     }
@@ -3088,26 +3452,18 @@
         return true;
       });
 
-      const countEl = document.getElementById('storeFilterCount');
-      if (countEl) {
-        countEl.textContent = filtrados.length === 1
-          ? '1 fechadura encontrada'
-          : `${filtrados.length} fechaduras encontradas`;
+      const ordenados = [...filtrados];
+      if (STORE_FILTERS.ordenacao === 'nome-asc') {
+        ordenados.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+      } else if (STORE_FILTERS.ordenacao === 'nome-desc') {
+        ordenados.sort((a, b) => b.nome.localeCompare(a.nome, 'pt-BR'));
+      } else if (STORE_FILTERS.ordenacao === 'marca') {
+        ordenados.sort((a, b) => a.marca.localeCompare(b.marca, 'pt-BR') || a.nome.localeCompare(b.nome, 'pt-BR'));
       }
 
-      const temFiltroAtivo = Boolean(
-        STORE_FILTERS.busca ||
-        STORE_FILTERS.instalacao !== 'todas' ||
-        STORE_FILTERS.aberturas.size > 0 ||
-        STORE_FILTERS.conectividade !== 'todas' ||
-        STORE_FILTERS.marca !== 'todas' ||
-        STORE_FILTERS.alimentacao !== 'todas'
-      );
-      const clearBtn = document.getElementById('storeClearBtn');
-      if (clearBtn) clearBtn.classList.toggle('visible', temFiltroAtivo);
-      updateFilterTabBadges();
+      updateFilterUI(ordenados.length);
 
-      if (filtrados.length === 0) {
+      if (ordenados.length === 0) {
         grid.innerHTML = `
           <div class="store-empty-state">
             <h4>Nenhuma fechadura encontrada com esses filtros</h4>
@@ -3120,7 +3476,7 @@
         return;
       }
 
-      grid.innerHTML = filtrados.map(produto => {
+      grid.innerHTML = ordenados.map(produto => {
         const preco = getProdutoPreco(produto);
         const pagamento = produto.pagamento || PAGAMENTO_PADRAO_LOJA;
         return `
@@ -3285,6 +3641,9 @@
     }
 
     renderStore();
+    if (window.innerWidth <= 768) {
+      toggleFiltersPanel(false);
+    }
     window.addEventListener('hashchange', syncRouteFromHash);
     if (window.location.hash) {
       syncRouteFromHash();
