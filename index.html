@@ -533,8 +533,34 @@
 
     .review-cta-bar {
       display: flex;
+      flex-wrap: wrap;
       justify-content: center;
+      gap: 0.75rem;
       margin-top: 1.75rem;
+    }
+
+    .btn-google-review {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      color: var(--bg-dark);
+      text-decoration: none;
+      padding: 0.72rem 1.4rem;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+      box-shadow: 0 3px 10px rgba(11, 19, 32, 0.05);
+    }
+
+    .btn-google-review:hover {
+      border-color: #4285f4;
+      color: #1a73e8;
+      background: #f8fafc;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(66, 133, 244, 0.16);
     }
 
     .btn-leave-review {
@@ -3082,6 +3108,15 @@
             <button type="button" id="openReviewFormBtn" class="btn-leave-review" onclick="toggleReviewForm(true)">
               ★ Deixar minha avaliação
             </button>
+            <a href="https://g.page/r/CYMx99GKijmnEBM/review" target="_blank" rel="noopener" class="btn-google-review">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+              </svg>
+              <span>Avaliar no Google</span>
+            </a>
           </div>
 
           <div id="reviewStatusBanner" class="review-status-banner" role="status" aria-live="polite"></div>
@@ -4780,7 +4815,8 @@
       submitBudgetForm(event, 'contact');
     }
 
-    const REVIEW_STORAGE_KEY = 'prime_client_reviews_v1';
+    // Cole aqui a URL do Web App do Google Apps Script para compartilhar avaliações entre todos os visitantes
+    const REVIEWS_API_URL = 'https://script.google.com/macros/s/AKfycbzvUQV6HtOPmCKOc5dJcdJsae9iz4JP-t1WP3UTTroP4pDTeyF3u0UgmpuxncOc3dVI9w/exec';
     let selectedReviewRating = 5;
 
     function toggleReviewForm(open) {
@@ -4815,14 +4851,16 @@
       const grid = document.getElementById('testimonialGrid');
       if (!grid) return;
 
-      const starsFilled = '★'.repeat(review.rating);
-      const starsEmpty = '☆'.repeat(5 - review.rating);
+      const rating = Math.min(5, Math.max(1, Number(review.rating) || 5));
+      const starsFilled = '★'.repeat(rating);
+      const starsEmpty = '☆'.repeat(5 - rating);
       const detalhe = review.detalhe ? review.detalhe : 'Cliente Verificado';
 
       const card = document.createElement('div');
       card.className = 'testimonial-card';
+      card.dataset.dynamicReview = 'true';
       card.innerHTML = `
-        <div class="stars" aria-label="${review.rating} de 5 estrelas">${starsFilled}${starsEmpty}</div>
+        <div class="stars" aria-label="${rating} de 5 estrelas">${starsFilled}${starsEmpty}</div>
         <p>"${escapeHtml(review.texto)}"</p>
         <div class="client-info">
           <div class="client-avatar">${escapeHtml(getClientInitials(review.nome))}</div>
@@ -4835,28 +4873,41 @@
       grid.appendChild(card);
     }
 
-    function loadSavedReviews() {
+    async function loadSavedReviews() {
+      const grid = document.getElementById('testimonialGrid');
+      if (!grid || !REVIEWS_API_URL) return;
+
       try {
-        const raw = localStorage.getItem(REVIEW_STORAGE_KEY);
-        if (!raw) return;
-        const list = JSON.parse(raw);
+        const res = await fetch(REVIEWS_API_URL, { method: 'GET' });
+        if (!res.ok) return;
+        const list = await res.json();
         if (Array.isArray(list)) {
+          grid.querySelectorAll('[data-dynamic-review="true"]').forEach(el => el.remove());
           list.forEach(appendReviewCard);
         }
       } catch (e) {}
     }
 
-    function submitClientReview(event) {
+    async function submitClientReview(event) {
       event.preventDefault();
       const nome = (document.getElementById('reviewNome')?.value || '').trim();
       const detalhe = (document.getElementById('reviewDetalhe')?.value || '').trim();
       const texto = (document.getElementById('reviewTexto')?.value || '').trim();
       const feedback = document.getElementById('reviewFormFeedback');
       const banner = document.getElementById('reviewStatusBanner');
+      const submitBtn = event.target?.querySelector('.btn-review-submit');
 
       if (!nome || !texto) {
         if (feedback) {
           feedback.textContent = 'Por favor, preencha seu nome e escreva sua avaliação antes de publicar.';
+          feedback.className = 'contact-form-feedback error';
+        }
+        return;
+      }
+
+      if (!REVIEWS_API_URL) {
+        if (feedback) {
+          feedback.textContent = 'A integração com a planilha ainda está sendo finalizada. Tente novamente em instantes.';
           feedback.className = 'contact-form-feedback error';
         }
         return;
@@ -4869,13 +4920,38 @@
         rating: selectedReviewRating
       };
 
-      appendReviewCard(newReview);
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Publicando...';
+      }
 
       try {
-        const existing = JSON.parse(localStorage.getItem(REVIEW_STORAGE_KEY) || '[]');
-        const updated = Array.isArray(existing) ? [...existing, newReview] : [newReview];
-        localStorage.setItem(REVIEW_STORAGE_KEY, JSON.stringify(updated));
-      } catch (e) {}
+        const res = await fetch(REVIEWS_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(newReview)
+        });
+        if (!res.ok) {
+          throw new Error('Falha ao salvar');
+        }
+      } catch (e) {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Publicar Avaliação';
+        }
+        if (feedback) {
+          feedback.textContent = 'Não foi possível publicar agora. Verifique sua conexão e tente novamente.';
+          feedback.className = 'contact-form-feedback error';
+        }
+        return;
+      }
+
+      appendReviewCard(newReview);
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Publicar Avaliação';
+      }
 
       const form = document.getElementById('clientReviewForm');
       if (form) form.reset();
@@ -4889,7 +4965,7 @@
       if (banner) {
         const waMsg = `Olá, Prime Fechaduras Inteligente! Deixei uma avaliação de ${newReview.rating} estrelas no site:\n\n"${newReview.texto}" — ${newReview.nome}${newReview.detalhe ? ` (${newReview.detalhe})` : ''}`;
         const waUrl = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(waMsg)}`;
-        banner.innerHTML = `Obrigado pela sua avaliação! Ela já está visível acima. <a href="${waUrl}" target="_blank" rel="noopener" style="color: #15803d; text-decoration: underline; margin-left: 0.35rem;">Enviar cópia no WhatsApp</a>`;
+        banner.innerHTML = `Obrigado pela sua avaliação! Ela já foi publicada para todos os visitantes. <a href="${waUrl}" target="_blank" rel="noopener" style="color: #15803d; text-decoration: underline; margin-left: 0.35rem;">Enviar cópia no WhatsApp</a>`;
         banner.classList.add('visible');
       }
     }
