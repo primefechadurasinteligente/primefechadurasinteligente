@@ -3025,82 +3025,9 @@
             <p>Satisfação e segurança comprovadas em Uberlândia e região</p>
           </div>
           <div class="testimonial-grid" id="testimonialGrid">
-            <!-- Depoimento 1 -->
-            <div class="testimonial-card">
-              <div class="stars">★★★★★</div>
-              <p>"Instalação perfeita no meu apartamento no Santa Mônica. O acabamento ficou impecável, sem nenhuma lasca na porta e configurou tudo no meu celular na hora."</p>
-              <div class="client-info">
-                <div class="client-avatar">RM</div>
-                <div class="client-meta">
-                  <strong>Rodrigo Mendes</strong>
-                  <small>Uberlândia • Fechadura de Embutir</small>
-                </div>
-              </div>
-            </div>
-
-            <!-- Depoimento 2 -->
-            <div class="testimonial-card">
-              <div class="stars">★★★★★</div>
-              <p>"Eu tinha muito receio de mexer na minha porta pivotante. A consultoria da Prime foi essencial para escolher o modelo certo. Trabalho muito limpo e pontual!"</p>
-              <div class="client-info">
-                <div class="client-avatar">CS</div>
-                <div class="client-meta">
-                  <strong>Camila Silveira</strong>
-                  <small>Araguari • Fechadura Biométrica</small>
-                </div>
-              </div>
-            </div>
-
-            <!-- Depoimento 3 -->
-            <div class="testimonial-card">
-              <div class="stars">★★★★★</div>
-              <p>"Nunca mais precisei me preocupar com chave esquecida. Atendimento rápido, tiraram todas as dúvidas antes de fechar. Recomendo demais!"</p>
-              <div class="client-info">
-                <div class="client-avatar">FA</div>
-                <div class="client-meta">
-                  <strong>Felipe Andrade</strong>
-                  <small>Uberlândia • Fechadura Wi-Fi</small>
-                </div>
-              </div>
-            </div>
-
-            <!-- Depoimento 4 -->
-            <div class="testimonial-card">
-              <div class="stars">★★★★★</div>
-              <p>"Instalou na porta de vidro do meu consultório no centro. Serviço rápido, sem sujeira e muito caprichado. Os pacientes elogiam bastante a modernidade."</p>
-              <div class="client-info">
-                <div class="client-avatar">LN</div>
-                <div class="client-meta">
-                  <strong>Dra. Letícia Nogueira</strong>
-                  <small>Uberlândia • Porta de Vidro</small>
-                </div>
-              </div>
-            </div>
-
-            <!-- Depoimento 5 -->
-            <div class="testimonial-card">
-              <div class="stars">★★★★★</div>
-              <p>"Coloquei no meu imóvel que alugo pelo Airbnb. Agora crio senhas temporárias direto pelo aplicativo para os hóspedes. Facilitou minha vida em 100%!"</p>
-              <div class="client-info">
-                <div class="client-avatar">MS</div>
-                <div class="client-meta">
-                  <strong>Marcelo Soares</strong>
-                  <small>Uberlândia • Fechadura com App</small>
-                </div>
-              </div>
-            </div>
-
-            <!-- Depoimento 6 -->
-            <div class="testimonial-card">
-              <div class="stars">★★★★★</div>
-              <p>"Excelente profissional. Pontual, educado e paciente para ensinar eu e meus pais a cadastrarem a digital e a senha. Nota 10 pelo serviço em Araguari."</p>
-              <div class="client-info">
-                <div class="client-avatar">PT</div>
-                <div class="client-meta">
-                  <strong>Patrícia Toledo</strong>
-                  <small>Araguari • Fechadura de Sobrepor</small>
-                </div>
-              </div>
+            <div id="reviewsEmptyState" class="store-empty-state" style="padding: 2rem 1.5rem;">
+              <h4 style="margin-bottom: 0.35rem;">Carregando avaliações dos clientes...</h4>
+              <p style="margin-bottom: 0;">Seja o primeiro a deixar sua avaliação real clicando no botão abaixo.</p>
             </div>
           </div>
 
@@ -4851,6 +4778,9 @@
       const grid = document.getElementById('testimonialGrid');
       if (!grid) return;
 
+      const emptyState = document.getElementById('reviewsEmptyState');
+      if (emptyState) emptyState.remove();
+
       const rating = Math.min(5, Math.max(1, Number(review.rating) || 5));
       const starsFilled = '★'.repeat(rating);
       const starsEmpty = '☆'.repeat(5 - rating);
@@ -4879,13 +4809,20 @@
 
       try {
         const res = await fetch(REVIEWS_API_URL, { method: 'GET' });
-        if (!res.ok) return;
+        if (!res.ok) throw new Error('HTTP ' + res.status);
         const list = await res.json();
-        if (Array.isArray(list)) {
+        if (Array.isArray(list) && list.length > 0) {
           grid.querySelectorAll('[data-dynamic-review="true"]').forEach(el => el.remove());
           list.forEach(appendReviewCard);
+          return;
         }
       } catch (e) {}
+
+      const emptyState = document.getElementById('reviewsEmptyState');
+      if (emptyState) {
+        const h4 = emptyState.querySelector('h4');
+        if (h4) h4.textContent = 'Ainda não há avaliações publicadas';
+      }
     }
 
     async function submitClientReview(event) {
