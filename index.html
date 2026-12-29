@@ -4461,6 +4461,17 @@
       }).join('');
     }
 
+    function trackSiteEvent(fbEvent, fbParams, gaEvent, gaParams) {
+      try {
+        if (fbEvent && typeof window.fbq === 'function') {
+          window.fbq('track', fbEvent, fbParams || {});
+        }
+        if (gaEvent && typeof window.gtag === 'function') {
+          window.gtag('event', gaEvent, gaParams || {});
+        }
+      } catch (e) {}
+    }
+
     function openPage(pageId, clickedBtn, updateHash = true) {
       const targetSection = document.getElementById(pageId);
       if (!targetSection) return;
@@ -4486,6 +4497,10 @@
         history.pushState(null, '', '#' + pageId);
       }
 
+      if (updateHash) {
+        trackSiteEvent('PageView', null, 'page_view', { page_path: '/#' + pageId, page_title: pageId });
+      }
+
       // Rola para o topo suavemente
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -4498,6 +4513,12 @@
       }
 
       const container = document.getElementById('productDetailContent');
+      trackSiteEvent(
+        'ViewContent',
+        { content_name: produto.nome, content_ids: [produto.id], content_type: 'product' },
+        'view_item',
+        { item_id: produto.id, item_name: produto.nome, item_category: produto.categoria }
+      );
       const buyLink = buildWhatsAppBuyLink(produto);
       const preco = getProdutoPreco(produto);
       const pagamento = produto.pagamento || PAGAMENTO_PADRAO_LOJA;
@@ -4735,6 +4756,12 @@
       }
 
       const url = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(linhas.join('\n'))}`;
+      trackSiteEvent(
+        'Lead',
+        { content_name: 'Orçamento Personalizado', content_category: prefix },
+        'generate_lead',
+        { form_location: prefix, service_type: servico, door_type: porta }
+      );
       window.open(url, '_blank', 'noopener');
     }
 
@@ -4908,6 +4935,28 @@
     }
 
     loadSavedReviews();
+
+    document.addEventListener('click', function(event) {
+      const link = event.target.closest('a[href]');
+      if (!link) return;
+      const href = link.getAttribute('href') || '';
+      if (href.includes('wa.me/')) {
+        const label = (link.textContent || '').trim() || 'WhatsApp';
+        trackSiteEvent(
+          'Contact',
+          { content_name: label },
+          'contact_whatsapp',
+          { link_text: label }
+        );
+      } else if (href.startsWith('tel:')) {
+        trackSiteEvent(
+          'Contact',
+          { content_name: 'Ligação Telefônica' },
+          'contact_phone',
+          { link_text: 'Ligar' }
+        );
+      }
+    });
 
     // Detecção automática do dispositivo (Celular, Tablet ou PC) e adaptação dinâmica
     function detectAndAdaptDevice() {
