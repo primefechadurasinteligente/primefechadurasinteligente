@@ -531,6 +531,171 @@
       font-size: 0.8rem;
     }
 
+    .review-cta-bar {
+      display: flex;
+      justify-content: center;
+      margin-top: 1.75rem;
+    }
+
+    .btn-leave-review {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #ffffff;
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+      padding: 0.72rem 1.4rem;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 3px 10px rgba(29, 112, 184, 0.08);
+    }
+
+    .btn-leave-review:hover {
+      background: var(--primary);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(29, 112, 184, 0.22);
+    }
+
+    .review-form-box {
+      display: none;
+      max-width: 680px;
+      margin: 1.5rem auto 0;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 1.75rem;
+      box-shadow: 0 8px 24px rgba(11, 19, 32, 0.06);
+      text-align: left;
+    }
+
+    .review-form-box.open {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .review-form-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.15rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .review-form-header h4 {
+      font-size: 1.15rem;
+      color: var(--bg-dark);
+    }
+
+    .review-close-btn {
+      background: #f1f5f9;
+      border: none;
+      color: #475569;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
+    }
+
+    .review-close-btn:hover {
+      background: #e2e8f0;
+      color: var(--bg-dark);
+    }
+
+    .star-rating-picker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .star-pick-btn {
+      background: transparent;
+      border: none;
+      font-size: 1.65rem;
+      line-height: 1;
+      color: #cbd5e1;
+      cursor: pointer;
+      padding: 0.1rem;
+      transition: transform 0.12s ease, color 0.12s ease;
+    }
+
+    .star-pick-btn.active {
+      color: #f59e0b;
+    }
+
+    .star-pick-btn:hover {
+      transform: scale(1.15);
+    }
+
+    .review-form-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 0.25rem;
+    }
+
+    .btn-review-submit {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 9px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-review-submit:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-review-cancel {
+      background: transparent;
+      border: 1px solid #cbd5e1;
+      color: #475569;
+      padding: 0.73rem 1.2rem;
+      border-radius: 9px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-review-cancel:hover {
+      background: #f8fafc;
+      color: var(--bg-dark);
+    }
+
+    .review-status-banner {
+      display: none;
+      max-width: 680px;
+      margin: 1.2rem auto 0;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      border-radius: 12px;
+      padding: 0.95rem 1.25rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .review-status-banner.visible {
+      display: block;
+    }
+
     /* Bloco Final A - Ação (CTA Irresistível) */
     .action-cta-section {
       background: linear-gradient(135deg, #0b1320 0%, #132238 100%);
@@ -2833,7 +2998,7 @@
             <h3>O que dizem nossos clientes</h3>
             <p>Satisfação e segurança comprovadas em Uberlândia e região</p>
           </div>
-          <div class="testimonial-grid">
+          <div class="testimonial-grid" id="testimonialGrid">
             <!-- Depoimento 1 -->
             <div class="testimonial-card">
               <div class="stars">★★★★★</div>
@@ -2912,6 +3077,56 @@
               </div>
             </div>
           </div>
+
+          <div class="review-cta-bar">
+            <button type="button" id="openReviewFormBtn" class="btn-leave-review" onclick="toggleReviewForm(true)">
+              ★ Deixar minha avaliação
+            </button>
+          </div>
+
+          <div id="reviewStatusBanner" class="review-status-banner" role="status" aria-live="polite"></div>
+
+          <form id="clientReviewForm" class="review-form-box" onsubmit="submitClientReview(event)" novalidate>
+            <div class="review-form-header">
+              <h4>Conte como foi sua experiência</h4>
+              <button type="button" class="review-close-btn" onclick="toggleReviewForm(false)" aria-label="Fechar formulário">✕</button>
+            </div>
+
+            <div class="contact-form-grid">
+              <div class="contact-field contact-field--full">
+                <label>Sua nota</label>
+                <div class="star-rating-picker" id="reviewStarPicker" role="radiogroup" aria-label="Nota de 1 a 5 estrelas">
+                  <button type="button" class="star-pick-btn active" data-rating="1" onclick="setReviewRating(1)" aria-label="1 estrela">★</button>
+                  <button type="button" class="star-pick-btn active" data-rating="2" onclick="setReviewRating(2)" aria-label="2 estrelas">★</button>
+                  <button type="button" class="star-pick-btn active" data-rating="3" onclick="setReviewRating(3)" aria-label="3 estrelas">★</button>
+                  <button type="button" class="star-pick-btn active" data-rating="4" onclick="setReviewRating(4)" aria-label="4 estrelas">★</button>
+                  <button type="button" class="star-pick-btn active" data-rating="5" onclick="setReviewRating(5)" aria-label="5 estrelas">★</button>
+                </div>
+              </div>
+
+              <div class="contact-field">
+                <label for="reviewNome">Seu nome *</label>
+                <input type="text" id="reviewNome" placeholder="Ex: Carlos Eduardo" required />
+              </div>
+
+              <div class="contact-field">
+                <label for="reviewDetalhe">Cidade / Serviço (opcional)</label>
+                <input type="text" id="reviewDetalhe" placeholder="Ex: Uberlândia • Fechadura Biométrica" />
+              </div>
+
+              <div class="contact-field contact-field--full">
+                <label for="reviewTexto">Sua avaliação *</label>
+                <textarea id="reviewTexto" placeholder="Conte como foi o atendimento, a instalação ou o uso da fechadura..." required></textarea>
+              </div>
+
+              <div id="reviewFormFeedback" class="contact-form-feedback" role="status" aria-live="polite"></div>
+
+              <div class="review-form-actions">
+                <button type="submit" class="btn-review-submit">Publicar Avaliação</button>
+                <button type="button" class="btn-review-cancel" onclick="toggleReviewForm(false)">Cancelar</button>
+              </div>
+            </div>
+          </form>
         </div>
 
         
@@ -4564,6 +4779,122 @@
     function submitContactForm(event) {
       submitBudgetForm(event, 'contact');
     }
+
+    const REVIEW_STORAGE_KEY = 'prime_client_reviews_v1';
+    let selectedReviewRating = 5;
+
+    function toggleReviewForm(open) {
+      const form = document.getElementById('clientReviewForm');
+      const btn = document.getElementById('openReviewFormBtn');
+      if (!form) return;
+      const shouldOpen = typeof open === 'boolean' ? open : !form.classList.contains('open');
+      form.classList.toggle('open', shouldOpen);
+      if (btn) btn.style.display = shouldOpen ? 'none' : 'inline-flex';
+      if (shouldOpen) {
+        const nomeInput = document.getElementById('reviewNome');
+        if (nomeInput) nomeInput.focus();
+      }
+    }
+
+    function setReviewRating(rating) {
+      selectedReviewRating = Math.min(5, Math.max(1, Number(rating) || 5));
+      document.querySelectorAll('#reviewStarPicker .star-pick-btn').forEach(btn => {
+        const r = Number(btn.dataset.rating);
+        btn.classList.toggle('active', r <= selectedReviewRating);
+      });
+    }
+
+    function getClientInitials(name) {
+      const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+      if (parts.length === 0) return 'CL';
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function appendReviewCard(review) {
+      const grid = document.getElementById('testimonialGrid');
+      if (!grid) return;
+
+      const starsFilled = '★'.repeat(review.rating);
+      const starsEmpty = '☆'.repeat(5 - review.rating);
+      const detalhe = review.detalhe ? review.detalhe : 'Cliente Verificado';
+
+      const card = document.createElement('div');
+      card.className = 'testimonial-card';
+      card.innerHTML = `
+        <div class="stars" aria-label="${review.rating} de 5 estrelas">${starsFilled}${starsEmpty}</div>
+        <p>"${escapeHtml(review.texto)}"</p>
+        <div class="client-info">
+          <div class="client-avatar">${escapeHtml(getClientInitials(review.nome))}</div>
+          <div class="client-meta">
+            <strong>${escapeHtml(review.nome)}</strong>
+            <small>${escapeHtml(detalhe)}</small>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    }
+
+    function loadSavedReviews() {
+      try {
+        const raw = localStorage.getItem(REVIEW_STORAGE_KEY);
+        if (!raw) return;
+        const list = JSON.parse(raw);
+        if (Array.isArray(list)) {
+          list.forEach(appendReviewCard);
+        }
+      } catch (e) {}
+    }
+
+    function submitClientReview(event) {
+      event.preventDefault();
+      const nome = (document.getElementById('reviewNome')?.value || '').trim();
+      const detalhe = (document.getElementById('reviewDetalhe')?.value || '').trim();
+      const texto = (document.getElementById('reviewTexto')?.value || '').trim();
+      const feedback = document.getElementById('reviewFormFeedback');
+      const banner = document.getElementById('reviewStatusBanner');
+
+      if (!nome || !texto) {
+        if (feedback) {
+          feedback.textContent = 'Por favor, preencha seu nome e escreva sua avaliação antes de publicar.';
+          feedback.className = 'contact-form-feedback error';
+        }
+        return;
+      }
+
+      const newReview = {
+        nome,
+        detalhe,
+        texto,
+        rating: selectedReviewRating
+      };
+
+      appendReviewCard(newReview);
+
+      try {
+        const existing = JSON.parse(localStorage.getItem(REVIEW_STORAGE_KEY) || '[]');
+        const updated = Array.isArray(existing) ? [...existing, newReview] : [newReview];
+        localStorage.setItem(REVIEW_STORAGE_KEY, JSON.stringify(updated));
+      } catch (e) {}
+
+      const form = document.getElementById('clientReviewForm');
+      if (form) form.reset();
+      if (feedback) {
+        feedback.textContent = '';
+        feedback.className = 'contact-form-feedback';
+      }
+      setReviewRating(5);
+      toggleReviewForm(false);
+
+      if (banner) {
+        const waMsg = `Olá, Prime Fechaduras Inteligente! Deixei uma avaliação de ${newReview.rating} estrelas no site:\n\n"${newReview.texto}" — ${newReview.nome}${newReview.detalhe ? ` (${newReview.detalhe})` : ''}`;
+        const waUrl = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(waMsg)}`;
+        banner.innerHTML = `Obrigado pela sua avaliação! Ela já está visível acima. <a href="${waUrl}" target="_blank" rel="noopener" style="color: #15803d; text-decoration: underline; margin-left: 0.35rem;">Enviar cópia no WhatsApp</a>`;
+        banner.classList.add('visible');
+      }
+    }
+
+    loadSavedReviews();
 
     // Detecção automática do dispositivo (Celular, Tablet ou PC) e adaptação dinâmica
     function detectAndAdaptDevice() {
