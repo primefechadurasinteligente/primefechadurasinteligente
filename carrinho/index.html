@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Redirecionando para o WhatsApp | Prime Fechaduras Inteligente</title>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    gtag('js', new Date());
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background: linear-gradient(135deg, #0b1320 0%, #162640 100%);
+      color: #ffffff;
+    }
+
+    .redirect-card {
+      width: 100%;
+      max-width: 440px;
+      background: #131f33;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 16px;
+      padding: 2.2rem 1.8rem;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .spinner {
+      width: 42px;
+      height: 42px;
+      border: 3.5px solid rgba(255, 255, 255, 0.15);
+      border-top-color: #25d366;
+      border-radius: 50%;
+      margin: 0 auto 1.25rem;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    h1 {
+      font-size: 1.25rem;
+      margin-bottom: 0.55rem;
+      color: #ffffff;
+    }
+
+    p {
+      font-size: 0.94rem;
+      color: #cbd5e1;
+      line-height: 1.55;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-whatsapp-go {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      background: #25d366;
+      color: #052e16;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.98rem;
+      padding: 0.88rem 1.3rem;
+      border-radius: 10px;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-whatsapp-go:hover {
+      background: #20ba59;
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+  <main class="redirect-card">
+    <div class="spinner" aria-hidden="true"></div>
+    <h1>Conectando ao WhatsApp...</h1>
+    <p id="redirectSubtitle">Estamos abrindo o atendimento da Prime Fechaduras Inteligente com as informações do modelo selecionado.</p>
+    <a id="manualWhatsappLink" href="https://wa.me/5534996613101" class="btn-whatsapp-go">
+      Continuar para o WhatsApp
+    </a>
+  </main>
+
+  <script>
+    const WHATSAPP_NUMERO = '5534996613101';
+    const LGPD_STORAGE_KEY = 'prime_lgpd_consent_v1';
+
+    const params = new URLSearchParams(window.location.search);
+    const produtoNome = (params.get('produto') || '').trim();
+    const produtoId = (params.get('id') || '').trim();
+    const customMsg = (params.get('msg') || '').trim();
+
+    const finalMessage = customMsg || (produtoNome
+      ? `Olá! Estava na Loja do site da Prime Fechaduras Inteligente e quero consultar o valor e saber mais sobre a ${produtoNome}.`
+      : 'Olá! Estava no site da Prime Fechaduras Inteligente e gostaria de atendimento.');
+
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(finalMessage)}`;
+
+    const manualLink = document.getElementById('manualWhatsappLink');
+    if (manualLink) {
+      manualLink.href = whatsappUrl;
+    }
+
+    if (produtoNome) {
+      const subtitle = document.getElementById('redirectSubtitle');
+      if (subtitle) {
+        subtitle.textContent = `Redirecionando seu atendimento sobre "${produtoNome}" para o WhatsApp...`;
+      }
+    }
+
+    function getLgpdConsent() {
+      try {
+        const raw = localStorage.getItem(LGPD_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            analytics: Boolean(parsed.analytics),
+            marketing: Boolean(parsed.marketing)
+          };
+        }
+      } catch (e) {}
+      return { analytics: false, marketing: false };
+    }
+
+    const consent = getLgpdConsent();
+
+    if (consent.analytics) {
+      window.gtag('consent', 'update', { analytics_storage: 'granted' });
+      const gtmScript = document.createElement('script');
+      gtmScript.async = true;
+      gtmScript.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5SW88827';
+      document.head.appendChild(gtmScript);
+
+      window.gtag('event', 'page_view', { page_path: '/carrinho', page_title: 'Carrinho WhatsApp' });
+      window.gtag('event', 'begin_checkout', {
+        item_id: produtoId || undefined,
+        item_name: produtoNome || 'Atendimento WhatsApp'
+      });
+    }
+
+    if (consent.marketing) {
+      window.gtag('consent', 'update', {
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted'
+      });
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      window.fbq('init', '1166183099522577');
+      window.fbq('track', 'PageView');
+      window.fbq('track', 'InitiateCheckout', {
+        content_name: produtoNome || 'Atendimento WhatsApp',
+        content_ids: produtoId ? [produtoId] : undefined,
+        content_type: 'product'
+      });
+    }
+
+    // Pequeno intervalo para garantir o disparo dos pixels antes do redirecionamento
+    const delayMs = (consent.analytics || consent.marketing) ? 500 : 120;
+    setTimeout(function() {
+      window.location.replace(whatsappUrl);
+    }, delayMs);
+  </script>
+</body>
+</html>

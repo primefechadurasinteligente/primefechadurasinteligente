@@ -4345,7 +4345,12 @@
       const msg = preco
         ? `Olá! Estava na Loja do site da Prime Fechaduras Inteligente e quero comprar a ${produto.nome} (${preco}).`
         : `Olá! Estava na Loja do site da Prime Fechaduras Inteligente e quero consultar o valor e saber mais sobre a ${produto.nome}.`;
-      return `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(msg)}`;
+      const query = new URLSearchParams({
+        id: produto.id || '',
+        produto: produto.nome || '',
+        msg
+      });
+      return `carrinho/?${query.toString()}`;
     }
 
     const STORE_FILTERS = {
