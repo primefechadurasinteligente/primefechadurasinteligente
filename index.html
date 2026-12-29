@@ -1567,6 +1567,92 @@
       }
     }
 
+    /* Orçamento Personalizado no início da Home */
+    .home-budget-section {
+      padding: 2.8rem 5% 0.5rem;
+    }
+
+    .home-budget-container {
+      max-width: 1150px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 0.9fr 1.15fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .home-budget-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .home-budget-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      align-self: flex-start;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: var(--primary);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .home-budget-info h3 {
+      font-size: 1.85rem;
+      line-height: 1.25;
+      color: var(--bg-dark);
+    }
+
+    .home-budget-info > p {
+      color: #475569;
+      font-size: 0.98rem;
+    }
+
+    .home-budget-highlights {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin: 0.35rem 0;
+    }
+
+    .home-budget-highlights li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      font-size: 0.92rem;
+      color: #334155;
+    }
+
+    .home-budget-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(37, 211, 102, 0.16);
+      color: #15803d;
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 900px) {
+      .home-budget-container {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      .home-budget-info h3 {
+        font-size: 1.55rem;
+      }
+    }
+
     /* Página de Contato Profissional */
     .contact-layout {
       display: grid;
@@ -2413,6 +2499,102 @@
           <div class="brand-chip">Yale</div>
           <div class="brand-chip">Tuya Smart</div>
           <div class="brand-chip">Primebras</div>
+        </div>
+      </div>
+
+      <!-- Orçamento Personalizado no início da Home -->
+      <div class="home-budget-section" id="homeBudgetSection">
+        <div class="home-budget-container">
+          <div class="home-budget-info">
+            <span class="home-budget-badge">⚡ Orçamento Rápido e Sob Medida</span>
+            <h3>Solicite seu Orçamento Personalizado</h3>
+            <p>Informe os detalhes da sua porta e receba rapidamente a recomendação da fechadura ideal já com o valor de instalação técnica.</p>
+            <ul class="home-budget-highlights">
+              <li>
+                <span class="home-budget-check" aria-hidden="true">✓</span>
+                <span><strong>Indicação exata para sua porta:</strong> madeira, alumínio, vidro ou ferro.</span>
+              </li>
+              <li>
+                <span class="home-budget-check" aria-hidden="true">✓</span>
+                <span><strong>Instalação com acabamento milimétrico:</strong> sem folgas e sem danificar a porta.</span>
+              </li>
+              <li>
+                <span class="home-budget-check" aria-hidden="true">✓</span>
+                <span><strong>Atendimento local:</strong> Uberlândia, Araguari e toda a região.</span>
+              </li>
+            </ul>
+            <div>
+              <button type="button" class="product-back-btn" style="margin-bottom: 0;" onclick="openPage('loja', document.querySelectorAll('.nav-btn')[1])">
+                Ver Modelos na Loja →
+              </button>
+            </div>
+          </div>
+
+          <form class="contact-form-card" id="homeBudgetForm" onsubmit="submitBudgetForm(event, 'home')" novalidate>
+            <div class="contact-form-header">
+              <h4>Solicitar Orçamento Personalizado</h4>
+              <p>Preencha os dados abaixo para enviar sua solicitação já organizada no WhatsApp.</p>
+            </div>
+
+            <div class="contact-form-grid">
+              <div class="contact-field">
+                <label for="homeNome">Seu nome *</label>
+                <input type="text" id="homeNome" placeholder="Ex: João Silva" required />
+              </div>
+
+              <div class="contact-field">
+                <label for="homeCidade">Cidade / Bairro *</label>
+                <input type="text" id="homeCidade" placeholder="Ex: Uberlândia - Santa Mônica" required />
+              </div>
+
+              <div class="contact-field">
+                <label for="homeServico">O que você precisa?</label>
+                <select id="homeServico">
+                  <option value="Fechadura + Instalação Completa">Fechadura + Instalação Completa</option>
+                  <option value="Apenas Instalação Técnica (já tenho a fechadura)">Apenas Instalação Técnica (já tenho a fechadura)</option>
+                  <option value="Consultoria para Escolha do Modelo">Consultoria para Escolha do Modelo</option>
+                  <option value="Manutenção ou Ajuste Técnico">Manutenção ou Ajuste Técnico</option>
+                </select>
+              </div>
+
+              <div class="contact-field">
+                <label for="homePorta">Tipo de porta</label>
+                <select id="homePorta">
+                  <option value="Porta de Madeira">Porta de Madeira</option>
+                  <option value="Porta de Alumínio / Perfil Estreito">Porta de Alumínio / Perfil Estreito</option>
+                  <option value="Porta de Vidro">Porta de Vidro</option>
+                  <option value="Porta de Ferro / Aço">Porta de Ferro / Aço</option>
+                  <option value="Ainda não sei / Preciso de avaliação">Ainda não sei / Preciso de avaliação</option>
+                </select>
+              </div>
+
+              <div class="contact-field contact-field--full">
+                <label for="homeAmbiente">Local da instalação</label>
+                <select id="homeAmbiente">
+                  <option value="Residência / Apartamento">Residência / Apartamento</option>
+                  <option value="Escritório / Consultório">Escritório / Consultório</option>
+                  <option value="Loja / Comércio">Loja / Comércio</option>
+                  <option value="Imóvel para Locação / Airbnb">Imóvel para Locação / Airbnb</option>
+                </select>
+              </div>
+
+              <div class="contact-field contact-field--full">
+                <label for="homeObs">Modelo de interesse ou observações (opcional)</label>
+                <textarea id="homeObs" placeholder="Ex: Tenho interesse na MFR 2030 com reconhecimento facial, ou gostaria de saber qual modelo cabe na minha porta..."></textarea>
+              </div>
+
+              <div id="homeFormFeedback" class="contact-form-feedback" role="status" aria-live="polite"></div>
+
+              <div class="contact-form-submit">
+                <button type="submit" class="btn-whatsapp">
+                  Enviar Solicitação pelo WhatsApp
+                </button>
+                <p class="contact-privacy-note">
+                  Ao enviar, você será redirecionado para o WhatsApp oficial da Prime Fechaduras Inteligente sem compromisso.
+                </p>
+              </div>
+            </div>
+          </form>
         </div>
       </div>
 
@@ -4327,15 +4509,15 @@
       }
     }
 
-    function submitContactForm(event) {
+    function submitBudgetForm(event, prefix) {
       event.preventDefault();
-      const nome = (document.getElementById('contactNome')?.value || '').trim();
-      const cidade = (document.getElementById('contactCidade')?.value || '').trim();
-      const servico = document.getElementById('contactServico')?.value || '';
-      const porta = document.getElementById('contactPorta')?.value || '';
-      const ambiente = document.getElementById('contactAmbiente')?.value || '';
-      const obs = (document.getElementById('contactObs')?.value || '').trim();
-      const feedback = document.getElementById('contactFormFeedback');
+      const nome = (document.getElementById(`${prefix}Nome`)?.value || '').trim();
+      const cidade = (document.getElementById(`${prefix}Cidade`)?.value || '').trim();
+      const servico = document.getElementById(`${prefix}Servico`)?.value || '';
+      const porta = document.getElementById(`${prefix}Porta`)?.value || '';
+      const ambiente = document.getElementById(`${prefix}Ambiente`)?.value || '';
+      const obs = (document.getElementById(`${prefix}Obs`)?.value || '').trim();
+      const feedback = document.getElementById(`${prefix}FormFeedback`);
 
       if (!nome || !cidade) {
         if (feedback) {
@@ -4365,6 +4547,10 @@
 
       const url = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(linhas.join('\n'))}`;
       window.open(url, '_blank', 'noopener');
+    }
+
+    function submitContactForm(event) {
+      submitBudgetForm(event, 'contact');
     }
 
     // Detecção automática do dispositivo (Celular, Tablet ou PC) e adaptação dinâmica
