@@ -4,30 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Prime Fechaduras Inteligente | Consultoria, Venda e Instalação de Fechaduras Eletrônicas</title>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5SW88827"></script>
+  <!-- Google Consent Mode & DataLayer (carregamento condicional LGPD) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
     gtag('js', new Date());
   </script>
-  <!-- Meta Pixel Code -->
-  <script>
-  !function(f,b,e,v,n,t,s)
-  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '1166183099522577');
-  fbq('track', 'PageView');
-  </script>
-  <noscript><img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=1166183099522577&ev=PageView&noscript=1"
-  /></noscript>
-  <!-- End Meta Pixel Code -->
   <style>
     :root {
       --bg-dark: #0b1320;
@@ -2636,6 +2624,233 @@
     html.device-mobile .section-title {
       margin-bottom: 1.6rem;
     }
+    /* Conformidade LGPD: Consentimento nos Formulários, Banner e Preferências */
+    .lgpd-consent-field {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      font-size: 0.82rem;
+      color: #475569;
+      line-height: 1.45;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 0.7rem 0.85rem;
+    }
+
+    .lgpd-consent-field input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .lgpd-inline-link {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: inherit;
+    }
+
+    .lgpd-banner {
+      position: fixed;
+      left: 1rem;
+      right: 1rem;
+      bottom: 1rem;
+      max-width: 1120px;
+      margin: 0 auto;
+      background: #0b1320;
+      color: #f8fafc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      padding: 1.15rem 1.4rem;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .lgpd-banner.visible {
+      display: flex;
+    }
+
+    .lgpd-banner-text {
+      flex: 1 1 360px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: #cbd5e1;
+    }
+
+    .lgpd-banner-text strong {
+      color: #ffffff;
+      display: block;
+      font-size: 0.96rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .lgpd-banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .lgpd-btn-reject,
+    .lgpd-btn-prefs,
+    .lgpd-btn-accept {
+      padding: 0.58rem 1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .lgpd-btn-reject {
+      background: transparent;
+      border: 1px solid #64748b;
+      color: #e2e8f0;
+    }
+
+    .lgpd-btn-reject:hover {
+      border-color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .lgpd-btn-prefs {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    .lgpd-btn-prefs:hover {
+      border-color: #38bdf8;
+      color: #38bdf8;
+    }
+
+    .lgpd-btn-accept {
+      background: var(--primary);
+      border: 1px solid var(--primary);
+      color: #ffffff;
+    }
+
+    .lgpd-btn-accept:hover {
+      background: var(--primary-hover);
+    }
+
+    .lgpd-prefs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin: 1.15rem 0 1.4rem;
+    }
+
+    .lgpd-pref-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 1rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+    }
+
+    .lgpd-pref-item strong {
+      display: block;
+      color: var(--bg-dark);
+      font-size: 0.94rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .lgpd-pref-item small {
+      color: #64748b;
+      font-size: 0.82rem;
+      line-height: 1.4;
+      display: block;
+    }
+
+    .lgpd-switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .lgpd-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .lgpd-slider {
+      position: absolute;
+      inset: 0;
+      background: #cbd5e1;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .lgpd-slider::before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      bottom: 3px;
+      background: #ffffff;
+      border-radius: 50%;
+      transition: transform 0.2s ease;
+    }
+
+    .lgpd-switch input:checked + .lgpd-slider {
+      background: var(--primary);
+    }
+
+    .lgpd-switch input:checked + .lgpd-slider::before {
+      transform: translateX(20px);
+    }
+
+    .lgpd-switch input:disabled + .lgpd-slider {
+      background: #25d366;
+      opacity: 0.75;
+      cursor: not-allowed;
+    }
+
+    .lgpd-modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.65rem;
+    }
+
+    @media (max-width: 640px) {
+      .lgpd-banner {
+        padding: 1rem;
+        left: 0.65rem;
+        right: 0.65rem;
+        bottom: 0.65rem;
+      }
+      .lgpd-banner-actions {
+        width: 100%;
+      }
+      .lgpd-banner-actions button {
+        flex: 1 1 auto;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2785,6 +3000,11 @@
                 <label for="homeObs">Modelo de interesse ou observações (opcional)</label>
                 <textarea id="homeObs" placeholder="Ex: Tenho interesse na MFR 2030 com reconhecimento facial, ou gostaria de saber qual modelo cabe na minha porta..."></textarea>
               </div>
+
+              <label class="lgpd-consent-field" for="homeLgpdConsent">
+                <input type="checkbox" id="homeLgpdConsent" required />
+                <span>Li e concordo com a <button type="button" class="lgpd-inline-link" onclick="openModal('privacidade')">Política de Privacidade</button> e autorizo o uso dos meus dados para atendimento deste orçamento (LGPD).</span>
+              </label>
 
               <div id="homeFormFeedback" class="contact-form-feedback" role="status" aria-live="polite"></div>
 
@@ -3080,6 +3300,11 @@
                 <label for="reviewTexto">Sua avaliação *</label>
                 <textarea id="reviewTexto" placeholder="Conte como foi o atendimento, a instalação ou o uso da fechadura..." required></textarea>
               </div>
+
+              <label class="lgpd-consent-field" for="reviewLgpdConsent">
+                <input type="checkbox" id="reviewLgpdConsent" required />
+                <span>Autorizo a publicação do meu nome e depoimento neste site, ciente da <button type="button" class="lgpd-inline-link" onclick="openModal('privacidade')">Política de Privacidade</button> (LGPD).</span>
+              </label>
 
               <div id="reviewFormFeedback" class="contact-form-feedback" role="status" aria-live="polite"></div>
 
@@ -3478,6 +3703,11 @@
                 <textarea id="contactObs" placeholder="Ex: Tenho interesse na MFR 2030 com reconhecimento facial, ou gostaria de saber qual modelo cabe na minha porta..."></textarea>
               </div>
 
+              <label class="lgpd-consent-field" for="contactLgpdConsent">
+                <input type="checkbox" id="contactLgpdConsent" required />
+                <span>Li e concordo com a <button type="button" class="lgpd-inline-link" onclick="openModal('privacidade')">Política de Privacidade</button> e autorizo o uso dos meus dados para atendimento deste orçamento (LGPD).</span>
+              </label>
+
               <div id="contactFormFeedback" class="contact-form-feedback" role="status" aria-live="polite"></div>
 
               <div class="contact-form-submit">
@@ -3526,6 +3756,8 @@
       <button class="footer-link-btn" onclick="openModal('privacidade')">Política de Privacidade</button>
       <span style="color: #475569;">•</span>
       <button class="footer-link-btn" onclick="openModal('termos')">Termos de Uso</button>
+      <span style="color: #475569;">•</span>
+      <button class="footer-link-btn" onclick="openCookiePreferences()">Preferências de Cookies</button>
     </div>
   </footer>
 
@@ -3534,6 +3766,19 @@
     <div class="modal-content">
       <button class="modal-close" onclick="closeModal()">&times;</button>
       <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Banner de Consentimento LGPD -->
+  <div id="lgpdBanner" class="lgpd-banner" role="dialog" aria-live="polite" aria-label="Preferências de Privacidade e Cookies">
+    <div class="lgpd-banner-text">
+      <strong>Sua privacidade e proteção de dados (LGPD)</strong>
+      Utilizamos cookies essenciais para o funcionamento do site e, mediante seu consentimento, tecnologias de análise (Google) e marketing (Meta) para melhorar sua experiência. Você pode aceitar, recusar ou personalizar suas escolhas na <button type="button" class="lgpd-inline-link" style="color: #38bdf8;" onclick="openModal('privacidade')">Política de Privacidade</button>.
+    </div>
+    <div class="lgpd-banner-actions">
+      <button type="button" class="lgpd-btn-reject" onclick="rejectNonEssentialCookies()">Recusar não essenciais</button>
+      <button type="button" class="lgpd-btn-prefs" onclick="openCookiePreferences()">Configurar</button>
+      <button type="button" class="lgpd-btn-accept" onclick="acceptAllCookies()">Aceitar todos</button>
     </div>
   </div>
 
@@ -4463,10 +4708,10 @@
 
     function trackSiteEvent(fbEvent, fbParams, gaEvent, gaParams) {
       try {
-        if (fbEvent && typeof window.fbq === 'function') {
+        if (fbEvent && LGPD_CONSENT.marketing && typeof window.fbq === 'function') {
           window.fbq('track', fbEvent, fbParams || {});
         }
-        if (gaEvent && typeof window.gtag === 'function') {
+        if (gaEvent && LGPD_CONSENT.analytics && typeof window.gtag === 'function') {
           window.gtag('event', gaEvent, gaParams || {});
         }
       } catch (e) {}
@@ -4635,25 +4880,27 @@
     // Controle de Modais (Termos e Privacidade)
     const legalContents = {
       privacidade: `
-        <h3>Política de Privacidade</h3>
-        <p>A <strong>Prime Fechaduras Inteligente</strong> valoriza a sua privacidade e a proteção dos seus dados pessoais, em total conformidade com a Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018).</p>
-        
-        <h4>1. Coleta de Informações</h4>
-        <p>Coletamos apenas as informações estritamente necessárias para prestação de serviços e atendimento comercial, tais como: nome, telefone/WhatsApp, endereço para instalação e fotos ou detalhes da porta enviados voluntariamente para orçamento.</p>
-        
-        <h4>2. Utilização dos Dados</h4>
-        <p>Os dados coletados são utilizados exclusivamente para:</p>
+        <h3>Política de Privacidade (LGPD)</h3>
+        <p>A <strong>Prime Fechaduras Inteligente</strong> valoriza a sua privacidade e atua em conformidade com a Lei Geral de Proteção de Dados Pessoais (<strong>LGPD — Lei nº 13.709/2018</strong>).</p>
+
+        <h4>1. Controlador e Canal de Atendimento</h4>
+        <p>O controlador dos dados tratados por meio deste site é a <strong>Prime Fechaduras Inteligente</strong> (atendimento em Uberlândia, Araguari e região). Para dúvidas ou solicitações sobre seus dados, entre em contato pelo WhatsApp oficial: <strong>(34) 99661-3101</strong>.</p>
+
+        <h4>2. Dados Coletados e Finalidades</h4>
         <ul>
-          <li>Elaboração e envio de orçamentos técnicos;</li>
-          <li>Agendamento e execução de visitas de instalação ou manutenção;</li>
-          <li>Suporte e esclarecimento de dúvidas sobre fechaduras eletrônicas.</li>
+          <li><strong>Formulário de Orçamento:</strong> nome, cidade/bairro, tipo de porta, serviço desejado e observações informadas voluntariamente para elaboração de orçamento e atendimento técnico via WhatsApp (base legal: execução de procedimentos preliminares relacionados a contrato, Art. 7º, V da LGPD).</li>
+          <li><strong>Avaliações de Clientes:</strong> nome, cidade/serviço e depoimento publicados apenas mediante autorização expressa no formulário (base legal: consentimento do titular, Art. 7º, I da LGPD).</li>
+          <li><strong>Cookies e Medição:</strong> cookies estritamente necessários para funcionamento técnico do site e, somente com o seu consentimento, ferramentas de análise (Google Tag Manager / Analytics) e marketing (Meta Pixel).</li>
         </ul>
 
-        <h4>3. Compartilhamento e Segurança</h4>
-        <p>A Prime Fechaduras Inteligente <strong>não vende, não aluga e não compartilha</strong> suas informações pessoais com terceiros para fins comerciais. Seus dados são tratados com sigilo e segurança.</p>
+        <h4>3. Cookies e Gerenciamento de Consentimento</h4>
+        <p>Você pode aceitar, recusar ou personalizar os cookies não essenciais a qualquer momento clicando em <strong>"Preferências de Cookies"</strong> no rodapé do site.</p>
 
-        <h4>4. Seus Direitos</h4>
-        <p>Você pode a qualquer momento solicitar a atualização, retificação ou exclusão definitiva dos seus dados de nossa base de contato pelo nosso canal oficial de WhatsApp: <strong>(34) 99661-3101</strong>.</p>
+        <h4>4. Compartilhamento e Segurança</h4>
+        <p>A Prime Fechaduras Inteligente <strong>não vende nem aluga</strong> seus dados pessoais. O compartilhamento ocorre apenas quando você opta por iniciar atendimento via WhatsApp ou quando autoriza ferramentas de medição/publicidade.</p>
+
+        <h4>5. Seus Direitos (Art. 18 da LGPD)</h4>
+        <p>Você tem direito a confirmar a existência de tratamento, acessar, corrigir, atualizar, anonimizar ou solicitar a exclusão dos seus dados pessoais, bem como revogar consentimentos a qualquer momento pelo WhatsApp <strong>(34) 99661-3101</strong>.</p>
       `,
       termos: `
         <h3>Termos de Uso</h3>
@@ -4727,11 +4974,20 @@
       const porta = document.getElementById(`${prefix}Porta`)?.value || '';
       const ambiente = document.getElementById(`${prefix}Ambiente`)?.value || '';
       const obs = (document.getElementById(`${prefix}Obs`)?.value || '').trim();
+      const consentChecked = document.getElementById(`${prefix}LgpdConsent`)?.checked;
       const feedback = document.getElementById(`${prefix}FormFeedback`);
 
       if (!nome || !cidade) {
         if (feedback) {
           feedback.textContent = 'Por favor, informe seu nome e sua cidade/bairro para prepararmos o atendimento.';
+          feedback.className = 'contact-form-feedback error';
+        }
+        return;
+      }
+
+      if (!consentChecked) {
+        if (feedback) {
+          feedback.textContent = 'Por favor, concorde com a Política de Privacidade (LGPD) antes de enviar.';
           feedback.className = 'contact-form-feedback error';
         }
         return;
@@ -4857,6 +5113,7 @@
       const nome = (document.getElementById('reviewNome')?.value || '').trim();
       const detalhe = (document.getElementById('reviewDetalhe')?.value || '').trim();
       const texto = (document.getElementById('reviewTexto')?.value || '').trim();
+      const consentChecked = document.getElementById('reviewLgpdConsent')?.checked;
       const feedback = document.getElementById('reviewFormFeedback');
       const banner = document.getElementById('reviewStatusBanner');
       const submitBtn = event.target?.querySelector('.btn-review-submit');
@@ -4864,6 +5121,14 @@
       if (!nome || !texto) {
         if (feedback) {
           feedback.textContent = 'Por favor, preencha seu nome e escreva sua avaliação antes de publicar.';
+          feedback.className = 'contact-form-feedback error';
+        }
+        return;
+      }
+
+      if (!consentChecked) {
+        if (feedback) {
+          feedback.textContent = 'Por favor, autorize a publicação do seu depoimento conforme a Política de Privacidade (LGPD).';
           feedback.className = 'contact-form-feedback error';
         }
         return;
@@ -4957,6 +5222,158 @@
         );
       }
     });
+
+    // Gestão de Consentimento LGPD (Google Tag Manager + Meta Pixel)
+    const LGPD_STORAGE_KEY = 'prime_lgpd_consent_v1';
+    const LGPD_CONSENT = { analytics: false, marketing: false };
+    let gtmLoaded = false;
+    let metaPixelLoaded = false;
+
+    function loadGoogleTagManager() {
+      if (gtmLoaded) return;
+      gtmLoaded = true;
+      window.gtag('consent', 'update', {
+        analytics_storage: 'granted'
+      });
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5SW88827';
+      document.head.appendChild(script);
+    }
+
+    function loadMetaPixel() {
+      if (metaPixelLoaded) return;
+      metaPixelLoaded = true;
+      window.gtag('consent', 'update', {
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted'
+      });
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      window.fbq('init', '1166183099522577');
+      window.fbq('track', 'PageView');
+    }
+
+    function applyLgpdConsent(consent) {
+      LGPD_CONSENT.analytics = Boolean(consent.analytics);
+      LGPD_CONSENT.marketing = Boolean(consent.marketing);
+
+      if (LGPD_CONSENT.analytics) {
+        loadGoogleTagManager();
+      } else if (typeof window.gtag === 'function') {
+        window.gtag('consent', 'update', { analytics_storage: 'denied' });
+      }
+
+      if (LGPD_CONSENT.marketing) {
+        loadMetaPixel();
+      } else if (typeof window.gtag === 'function') {
+        window.gtag('consent', 'update', {
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied'
+        });
+      }
+    }
+
+    function saveLgpdChoice(analytics, marketing) {
+      const payload = {
+        analytics: Boolean(analytics),
+        marketing: Boolean(marketing),
+        updatedAt: new Date().toISOString()
+      };
+      try {
+        localStorage.setItem(LGPD_STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {}
+      applyLgpdConsent(payload);
+      const banner = document.getElementById('lgpdBanner');
+      if (banner) banner.classList.remove('visible');
+    }
+
+    function acceptAllCookies() {
+      saveLgpdChoice(true, true);
+      closeModal();
+    }
+
+    function rejectNonEssentialCookies() {
+      saveLgpdChoice(false, false);
+      closeModal();
+    }
+
+    function openCookiePreferences() {
+      const modalBody = document.getElementById('modalBody');
+      if (!modalBody) return;
+      modalBody.innerHTML = `
+        <h3>Preferências de Privacidade e Cookies (LGPD)</h3>
+        <p>Escolha quais categorias de cookies e tecnologias de medição você autoriza durante a navegação na <strong>Prime Fechaduras Inteligente</strong>.</p>
+        <div class="lgpd-prefs-list">
+          <div class="lgpd-pref-item">
+            <div>
+              <strong>Cookies Essenciais</strong>
+              <small>Necessários para navegação, exibição de filtros e funcionamento básico do site. Sempre ativos.</small>
+            </div>
+            <label class="lgpd-switch" aria-label="Cookies Essenciais sempre ativos">
+              <input type="checkbox" checked disabled />
+              <span class="lgpd-slider"></span>
+            </label>
+          </div>
+          <div class="lgpd-pref-item">
+            <div>
+              <strong>Análise e Desempenho (Google)</strong>
+              <small>Ajuda a entender quais páginas e fechaduras são mais acessadas via Google Tag Manager / Analytics.</small>
+            </div>
+            <label class="lgpd-switch" aria-label="Ativar cookies de análise">
+              <input type="checkbox" id="lgpdToggleAnalytics" ${LGPD_CONSENT.analytics ? 'checked' : ''} />
+              <span class="lgpd-slider"></span>
+            </label>
+          </div>
+          <div class="lgpd-pref-item">
+            <div>
+              <strong>Marketing e Publicidade (Meta)</strong>
+              <small>Permite medir contatos e interesses pelo Meta Pixel (Facebook/Instagram).</small>
+            </div>
+            <label class="lgpd-switch" aria-label="Ativar cookies de marketing">
+              <input type="checkbox" id="lgpdToggleMarketing" ${LGPD_CONSENT.marketing ? 'checked' : ''} />
+              <span class="lgpd-slider"></span>
+            </label>
+          </div>
+        </div>
+        <div class="lgpd-modal-actions">
+          <button type="button" class="btn-review-cancel" onclick="rejectNonEssentialCookies()">Recusar não essenciais</button>
+          <button type="button" class="btn-review-submit" onclick="saveCookiePreferences()">Salvar preferências</button>
+        </div>
+      `;
+      document.getElementById('modalOverlay').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function saveCookiePreferences() {
+      const analytics = Boolean(document.getElementById('lgpdToggleAnalytics')?.checked);
+      const marketing = Boolean(document.getElementById('lgpdToggleMarketing')?.checked);
+      saveLgpdChoice(analytics, marketing);
+      closeModal();
+    }
+
+    function initLgpdConsent() {
+      try {
+        const raw = localStorage.getItem(LGPD_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          applyLgpdConsent(parsed);
+          return;
+        }
+      } catch (e) {}
+      const banner = document.getElementById('lgpdBanner');
+      if (banner) banner.classList.add('visible');
+    }
+
+    initLgpdConsent();
 
     // Detecção automática do dispositivo (Celular, Tablet ou PC) e adaptação dinâmica
     function detectAndAdaptDevice() {
